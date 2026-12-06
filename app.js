@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
   var nav = document.getElementById('mainNav');
   var navToggle = document.getElementById('navToggleBtn');
-  var themeToggle = document.getElementById('themeToggleBtn');
   var topButton = document.getElementById('scrollToTopBtn');
 
   if (navToggle && nav) {
@@ -11,14 +10,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     nav.querySelectorAll('a').forEach(function (link) {
       link.addEventListener('click', function () { nav.classList.remove('open'); });
-    });
-  }
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', function () {
-      document.body.classList.toggle('light-theme');
-      var icon = themeToggle.querySelector('.theme-icon');
-      if (icon) icon.textContent = document.body.classList.contains('light-theme') ? '☀️' : '🌙';
     });
   }
 
