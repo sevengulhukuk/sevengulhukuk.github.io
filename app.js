@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var form = document.getElementById('contactForm');
   if (form) {
+    var MAIL = 'muratsevengul70@gmail.com';
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       var name = document.getElementById('formAdSoyad').value.trim();
@@ -38,42 +39,46 @@ document.addEventListener('DOMContentLoaded', function () {
       var topicSelect = document.getElementById('formDavaTuru');
       var topic = topicSelect.options[topicSelect.selectedIndex].text;
       var message = document.getElementById('formMesaj').value.trim();
-      var subject = 'Web Sitesi Hukuki Danışma Talebi - ' + name;
-      var body = [
-        'Ad Soyad: ' + name,
-        'Telefon: ' + phone,
-        'Hukuki Konu: ' + topic,
-        '',
-        'Uyuşmazlık Özeti / Mesaj:',
-        message
-      ].join('\n');
       var status = document.getElementById('formStatusMsg');
-      if (status) {
+      var btn = form.querySelector('button[type="submit"]');
+      var label = btn.querySelector('span');
+      function show(text, cls) {
         status.style.display = 'block';
-        status.textContent = 'E-posta uygulamanız açılıyor. Lütfen hazırlanan mesajı gönderin.';
+        status.className = 'form-status ' + cls;
+        status.textContent = text;
       }
-      window.location.href = 'mailto:muratsevengul70@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    });
-  }
-
-  var reviewForm = document.getElementById('reviewForm');
-  if (reviewForm) {
-    reviewForm.addEventListener('submit', function (event) {
-      event.preventDefault();
-      var name = document.getElementById('reviewName').value.trim();
-      var rating = document.getElementById('reviewRating').value;
-      var message = document.getElementById('reviewMessage').value.trim();
-      var subject = 'Web Sitesi Yorum ve Değerlendirme - ' + name;
-      var body = [
-        'Ad: ' + name,
-        'Değerlendirme: ' + rating + ' / 5 yıldız',
-        '',
-        'Yorum:',
-        message
-      ].join('\n');
-      var status = document.getElementById('reviewStatusMsg');
-      if (status) status.textContent = 'E-posta uygulamanız açılıyor. Lütfen hazırlanan yorumu gönderin.';
-      window.location.href = 'mailto:muratsevengul70@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      function mailtoFallback() {
+        var body = ['Ad Soyad: ' + name, 'Telefon: ' + phone, 'Hukuki Konu: ' + topic, '', 'Mesaj:', message].join('\n');
+        window.location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Web Sitesi Hukuki Danışma Talebi - ' + name) + '&body=' + encodeURIComponent(body);
+      }
+      btn.disabled = true;
+      label.textContent = 'Gönderiliyor...';
+      fetch('https://formsubmit.co/ajax/' + MAIL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'Web Sitesi Hukuki Danışma Talebi - ' + name,
+          _template: 'table',
+          _captcha: 'false',
+          'Ad Soyad': name,
+          'Telefon': phone,
+          'Hukuki Konu': topic,
+          'Mesaj': message
+        })
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (res && (res.success === true || res.success === 'true')) {
+          form.reset();
+          show('Talebiniz alındı. En kısa sürede sizinle iletişime geçeceğiz.', 'ok');
+        } else {
+          throw new Error('failed');
+        }
+      }).catch(function () {
+        show('Talebiniz otomatik gönderilemedi. E-posta uygulamanız açılıyor, lütfen mesajı gönderin veya bizi arayın: 0 (232) 461 88 57', 'err');
+        mailtoFallback();
+      }).then(function () {
+        btn.disabled = false;
+        label.textContent = 'Talebi Gönder';
+      });
     });
   }
 });
