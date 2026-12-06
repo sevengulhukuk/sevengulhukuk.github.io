@@ -17,21 +17,109 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LegalService",
-  "name": "Sevengül Hukuki Danışmanlık ve Avukatlık Bürosu",
-  "url": "https://sevengulhukuk.com.tr/gayrimenkul-avukati-izmir.html",
-  "description": "İzmir Bayraklı'da tapu iptal ve tescil, ortaklığın giderilmesi, ecrimisil, kira ve tahliye, kentsel dönüşüm uyuşmazlıklarında hukuki danışmanlık ve dava takibi.",
-  "telephone": "+902324618857",
-  "areaServed": "İzmir",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Adalet Mah. Haydar Aliyev Cad. No:42 K:3 D:5",
-    "addressLocality": "Bayraklı",
-    "addressRegion": "İzmir",
-    "postalCode": "35530",
-    "addressCountry": "TR"
-  },
-  "serviceType": "Gayrimenkul & Tapu Hukuku"
+  "@graph": [
+    {
+      "@type": "LegalService",
+      "@id": "https://sevengulhukuk.com.tr/#buro",
+      "name": "Sevengül Hukuki Danışmanlık ve Avukatlık Bürosu",
+      "url": "https://sevengulhukuk.com.tr/",
+      "image": "https://sevengulhukuk.com.tr/logo.jpg",
+      "telephone": "+902324618857",
+      "email": "muratsevengul70@gmail.com",
+      "areaServed": {
+        "@type": "City",
+        "name": "İzmir"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Adalet Mah. Haydar Aliyev Cad. Müzeyyen Hanım Apt. A Blok No:42 K:3 D:5",
+        "addressLocality": "Bayraklı",
+        "addressRegion": "İzmir",
+        "postalCode": "35530",
+        "addressCountry": "TR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.457816,
+        "longitude": 27.175114
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      "sameAs": [
+        "https://www.instagram.com/sevengulhukuk/"
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "İzmir Gayrimenkul ve Tapu Hukuku Avukatı",
+      "serviceType": "Gayrimenkul & Tapu Hukuku",
+      "provider": {
+        "@id": "https://sevengulhukuk.com.tr/#buro"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "İzmir"
+      },
+      "url": "https://sevengulhukuk.com.tr/gayrimenkul-avukati-izmir.html",
+      "description": "İzmir Bayraklı'da tapu iptal ve tescil, ortaklığın giderilmesi, ecrimisil, kira ve tahliye, kentsel dönüşüm uyuşmazlıklarında hukuki danışmanlık ve dava takibi."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ortaklığın giderilmesi davasında taşınmaz mutlaka satılır mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Mahkeme önce taşınmazın payları oranında aynen taksim edilip edilemeyeceğini değerlendirir; bu mümkün değilse satış yoluyla ortaklığın giderilmesine karar verilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kira bedeli her yıl istenildiği kadar artırılabilir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Kira dönemi yenilenirken yapılacak artış, Türk Borçlar Kanunu m.344 uyarınca bir önceki kira yılındaki TÜFE'nin on iki aylık ortalama değişim oranını aşamaz. Güncel düzenlemeler için avukata danışılmalıdır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ecrimisil nedir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bir taşınmazın malikin izni olmadan kullanılması hâlinde, malikin uğradığı kullanım yoksunluğunun karşılığı olarak talep edilen bedeldir."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana Sayfa",
+          "item": "https://sevengulhukuk.com.tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Gayrimenkul & Tapu Hukuku",
+          "item": "https://sevengulhukuk.com.tr/gayrimenkul-avukati-izmir.html"
+        }
+      ]
+    }
+  ]
 }
   </script>
 </head>
@@ -81,6 +169,7 @@
         <p class="lead">Taşınmaz uyuşmazlıkları hem yüksek parasal değer hem de uzun yargılama süreçleri içerir. Tapu kayıtlarının, sözleşmelerin ve imar durumunun baştan doğru okunması dosyanın seyrini belirler.</p>
         <h2>Çalışma alanlarımız</h2>
         <ul class="topic-list"><li><strong>Tapu iptal ve tescil davaları</strong><span>Muris muvazaası, ehliyetsizlik, hata-hile-ikrah ve yolsuz tescil gibi nedenlerle tapu kaydının düzeltilmesi.</span></li><li><strong>Ortaklığın giderilmesi (izale-i şüyu)</strong><span>Paylı veya elbirliği mülkiyetinde ortaklığın, taşınmazın aynen bölünmesi ya da satışı yoluyla sona erdirilmesi.</span></li><li><strong>Ecrimisil (haksız işgal tazminatı)</strong><span>Taşınmazın izinsiz kullanılması nedeniyle kullanım bedelinin talep edilmesi.</span></li><li><strong>Kira, tespit ve tahliye</strong><span>Kira bedelinin tespiti, kira sözleşmesinin yenilenmesi ve tahliye davaları ile tahliye taahhüdü uyuşmazlıkları.</span></li><li><strong>Kentsel dönüşüm ve kat mülkiyeti</strong><span>Riskli yapı süreçleri, müteahhit sözleşmeleri, kat malikleri kurulu kararları ve yönetim uyuşmazlıkları.</span></li></ul>
+        
         <h2>Süreç nasıl ilerler?</h2>
         <ol class="step-list"><li>Tapu kaydı, takyidat ve imar durumunun incelenmesi</li><li>Sözleşme ve ödeme belgelerinin değerlendirilmesi</li><li>Dava veya arabuluculuk yolunun ve yetkili mahkemenin belirlenmesi</li><li>Keşif ve bilirkişi sürecinin takibi</li></ol>
         <h2>Sık sorulan sorular</h2>

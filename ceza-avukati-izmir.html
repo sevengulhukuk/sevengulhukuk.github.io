@@ -17,21 +17,109 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LegalService",
-  "name": "Sevengül Hukuki Danışmanlık ve Avukatlık Bürosu",
-  "url": "https://sevengulhukuk.com.tr/ceza-avukati-izmir.html",
-  "description": "İzmir Bayraklı'da soruşturma ve kovuşturma aşamalarında müdafilik, mağdur ve katılan vekilliği, tutuklamaya itiraz, Ağır Ceza ve Asliye Ceza davalarında savunma.",
-  "telephone": "+902324618857",
-  "areaServed": "İzmir",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Adalet Mah. Haydar Aliyev Cad. No:42 K:3 D:5",
-    "addressLocality": "Bayraklı",
-    "addressRegion": "İzmir",
-    "postalCode": "35530",
-    "addressCountry": "TR"
-  },
-  "serviceType": "Ceza Hukuku & Savunma"
+  "@graph": [
+    {
+      "@type": "LegalService",
+      "@id": "https://sevengulhukuk.com.tr/#buro",
+      "name": "Sevengül Hukuki Danışmanlık ve Avukatlık Bürosu",
+      "url": "https://sevengulhukuk.com.tr/",
+      "image": "https://sevengulhukuk.com.tr/logo.jpg",
+      "telephone": "+902324618857",
+      "email": "muratsevengul70@gmail.com",
+      "areaServed": {
+        "@type": "City",
+        "name": "İzmir"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Adalet Mah. Haydar Aliyev Cad. Müzeyyen Hanım Apt. A Blok No:42 K:3 D:5",
+        "addressLocality": "Bayraklı",
+        "addressRegion": "İzmir",
+        "postalCode": "35530",
+        "addressCountry": "TR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.457816,
+        "longitude": 27.175114
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      "sameAs": [
+        "https://www.instagram.com/sevengulhukuk/"
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "İzmir Ceza Hukuku ve Savunma Avukatı",
+      "serviceType": "Ceza Hukuku & Savunma",
+      "provider": {
+        "@id": "https://sevengulhukuk.com.tr/#buro"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "İzmir"
+      },
+      "url": "https://sevengulhukuk.com.tr/ceza-avukati-izmir.html",
+      "description": "İzmir Bayraklı'da soruşturma ve kovuşturma aşamalarında müdafilik, mağdur ve katılan vekilliği, tutuklamaya itiraz, Ağır Ceza ve Asliye Ceza davalarında savunma."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "İfade vermeden önce avukat çağırabilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Şüpheli veya sanık, soruşturmanın her aşamasında müdafi yardımından yararlanabilir ve susma hakkını kullanabilir. Bu haklar Ceza Muhakemesi Kanunu'nda güvence altındadır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tutuklama kararına karşı ne kadar sürem var?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tutuklama kararına karşı itiraz süresi kararın öğrenilmesinden itibaren yedi gündür (CMK m.268). Süreler kritik olduğundan gecikmeden avukata başvurulmalıdır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Şikâyet için süre var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Şikâyete bağlı suçlarda şikâyet süresi, fiilin ve failin öğrenilmesinden itibaren altı aydır (TCK m.73)."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana Sayfa",
+          "item": "https://sevengulhukuk.com.tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ceza Hukuku & Savunma",
+          "item": "https://sevengulhukuk.com.tr/ceza-avukati-izmir.html"
+        }
+      ]
+    }
+  ]
 }
   </script>
 </head>
@@ -81,6 +169,7 @@
         <p class="lead">Ceza yargılamasında ilk saatlerde ve ilk ifadede yapılanlar sürecin tamamını etkileyebilir. Bu nedenle bir avukattan mümkün olan en erken aşamada destek almak önemlidir.</p>
         <h2>Çalışma alanlarımız</h2>
         <ul class="topic-list"><li><strong>Soruşturma aşamasında müdafilik</strong><span>Gözaltı, ifade ve sorgu süreçlerinde şüpheli müdafii olarak hazır bulunma ve savunmanın kurulması.</span></li><li><strong>Kovuşturma ve duruşma savunması</strong><span>Asliye Ceza ve Ağır Ceza Mahkemelerinde delillerin değerlendirilmesi ve savunma stratejisi.</span></li><li><strong>Tutuklama ve adli kontrol itirazları</strong><span>Tutuklama, adli kontrol ve tutukluluk incelemesi kararlarına karşı başvuru.</span></li><li><strong>Mağdur ve katılan vekilliği</strong><span>Suçtan zarar görenlerin şikâyet, davaya katılma ve tazminat süreçlerinde temsili.</span></li><li><strong>Kanun yolları</strong><span>İstinaf ve temyiz başvurularının hazırlanması ve takibi.</span></li></ul>
+        
         <h2>Süreç nasıl ilerler?</h2>
         <ol class="step-list"><li>Dosyadaki belgelerin ve ifadelerin incelenmesi</li><li>Savunma stratejisinin belirlenmesi</li><li>Duruşmalara katılım ve delillerin tartışılması</li><li>Karara karşı kanun yolu değerlendirmesi</li></ol>
         <h2>Sık sorulan sorular</h2>

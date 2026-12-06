@@ -17,21 +17,109 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LegalService",
-  "name": "Sevengül Hukuki Danışmanlık ve Avukatlık Bürosu",
-  "url": "https://sevengulhukuk.com.tr/ticaret-hukuku-avukati-izmir.html",
-  "description": "İzmir Bayraklı'da şirket kuruluşu, ticari sözleşmeler, ortaklık uyuşmazlıkları, haksız rekabet ve ticari alacak davalarında hukuki danışmanlık ve dava takibi.",
-  "telephone": "+902324618857",
-  "areaServed": "İzmir",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Adalet Mah. Haydar Aliyev Cad. No:42 K:3 D:5",
-    "addressLocality": "Bayraklı",
-    "addressRegion": "İzmir",
-    "postalCode": "35530",
-    "addressCountry": "TR"
-  },
-  "serviceType": "Ticaret & Şirketler Hukuku"
+  "@graph": [
+    {
+      "@type": "LegalService",
+      "@id": "https://sevengulhukuk.com.tr/#buro",
+      "name": "Sevengül Hukuki Danışmanlık ve Avukatlık Bürosu",
+      "url": "https://sevengulhukuk.com.tr/",
+      "image": "https://sevengulhukuk.com.tr/logo.jpg",
+      "telephone": "+902324618857",
+      "email": "muratsevengul70@gmail.com",
+      "areaServed": {
+        "@type": "City",
+        "name": "İzmir"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Adalet Mah. Haydar Aliyev Cad. Müzeyyen Hanım Apt. A Blok No:42 K:3 D:5",
+        "addressLocality": "Bayraklı",
+        "addressRegion": "İzmir",
+        "postalCode": "35530",
+        "addressCountry": "TR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.457816,
+        "longitude": 27.175114
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      "sameAs": [
+        "https://www.instagram.com/sevengulhukuk/"
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "İzmir Ticaret ve Şirketler Hukuku Avukatı",
+      "serviceType": "Ticaret & Şirketler Hukuku",
+      "provider": {
+        "@id": "https://sevengulhukuk.com.tr/#buro"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "İzmir"
+      },
+      "url": "https://sevengulhukuk.com.tr/ticaret-hukuku-avukati-izmir.html",
+      "description": "İzmir Bayraklı'da şirket kuruluşu, ticari sözleşmeler, ortaklık uyuşmazlıkları, haksız rekabet ve ticari alacak davalarında hukuki danışmanlık ve dava takibi."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ticari davalarda arabulucuya başvurmak zorunlu mu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Konusu bir miktar paranın ödenmesi veya tazminat olan ticari davalarda, dava açmadan önce arabulucuya başvurmak dava şartıdır (TTK m.5/A). Başvurulmadan açılan dava usulden reddedilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sözleşmeyi avukata neden incelettirmeliyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cezai şart, fesih, yetkili mahkeme ve süre hükümleri gibi maddeler uyuşmazlık anında sonucu doğrudan etkiler. İmzadan önce yapılan inceleme, sonradan doğacak riskleri azaltır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Şirket ortakları arasındaki uyuşmazlık nasıl çözülür?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Esas sözleşme, ortaklar arası anlaşma ve kanuni haklar birlikte değerlendirilir; çözüm müzakere, arabuluculuk veya dava yoluyla aranabilir."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana Sayfa",
+          "item": "https://sevengulhukuk.com.tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ticaret & Şirketler Hukuku",
+          "item": "https://sevengulhukuk.com.tr/ticaret-hukuku-avukati-izmir.html"
+        }
+      ]
+    }
+  ]
 }
   </script>
 </head>
@@ -81,6 +169,7 @@
         <p class="lead">Ticari ilişkilerde sözleşmenin baştan doğru kurulması, ileride doğabilecek uyuşmazlıkların maliyetini önemli ölçüde azaltır. Uyuşmazlık çıktığında ise süreler ve deliller belirleyicidir.</p>
         <h2>Çalışma alanlarımız</h2>
         <ul class="topic-list"><li><strong>Şirket kuruluşu ve danışmanlık</strong><span>Limited ve anonim şirket kuruluşu, esas sözleşme ve genel kurul işlemleri.</span></li><li><strong>Ticari sözleşmeler</strong><span>Sözleşmelerin hazırlanması, incelenmesi ve müzakeresi; sözleşme ihlalinden doğan taleplerin takibi.</span></li><li><strong>Ortaklık uyuşmazlıkları</strong><span>Pay devri, genel kurul kararlarının iptali ve ortaklar arası anlaşmazlıklar.</span></li><li><strong>Haksız rekabet</strong><span>Ticari itibar ve müşteri ilişkilerini hedef alan haksız rekabet fiillerine karşı hukuki yollar.</span></li><li><strong>Ticari alacak davaları</strong><span>Ticari ilişkiden doğan para alacaklarının arabuluculuk, dava ve icra yoluyla tahsili.</span></li></ul>
+        
         <h2>Süreç nasıl ilerler?</h2>
         <ol class="step-list"><li>Mevcut sözleşme ve belgelerin incelenmesi</li><li>Riskin ve hukuki yolun belirlenmesi</li><li>Arabuluculuk veya dava sürecinin yürütülmesi</li><li>Kararın icra yoluyla uygulanması</li></ol>
         <h2>Sık sorulan sorular</h2>

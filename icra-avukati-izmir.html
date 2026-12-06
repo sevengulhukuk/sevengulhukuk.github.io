@@ -17,21 +17,109 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LegalService",
-  "name": "Sevengül Hukuki Danışmanlık ve Avukatlık Bürosu",
-  "url": "https://sevengulhukuk.com.tr/icra-avukati-izmir.html",
-  "description": "İzmir Bayraklı'da ilamlı ve ilamsız icra takibi, çek ve senet tahsilatı, itirazın iptali, menfi tespit ve istirdat davalarında hukuki danışmanlık ve takip.",
-  "telephone": "+902324618857",
-  "areaServed": "İzmir",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Adalet Mah. Haydar Aliyev Cad. No:42 K:3 D:5",
-    "addressLocality": "Bayraklı",
-    "addressRegion": "İzmir",
-    "postalCode": "35530",
-    "addressCountry": "TR"
-  },
-  "serviceType": "İcra, İflas & Alacak Takibi"
+  "@graph": [
+    {
+      "@type": "LegalService",
+      "@id": "https://sevengulhukuk.com.tr/#buro",
+      "name": "Sevengül Hukuki Danışmanlık ve Avukatlık Bürosu",
+      "url": "https://sevengulhukuk.com.tr/",
+      "image": "https://sevengulhukuk.com.tr/logo.jpg",
+      "telephone": "+902324618857",
+      "email": "muratsevengul70@gmail.com",
+      "areaServed": {
+        "@type": "City",
+        "name": "İzmir"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Adalet Mah. Haydar Aliyev Cad. Müzeyyen Hanım Apt. A Blok No:42 K:3 D:5",
+        "addressLocality": "Bayraklı",
+        "addressRegion": "İzmir",
+        "postalCode": "35530",
+        "addressCountry": "TR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.457816,
+        "longitude": 27.175114
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      "sameAs": [
+        "https://www.instagram.com/sevengulhukuk/"
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "İzmir İcra ve Alacak Takibi Avukatı",
+      "serviceType": "İcra, İflas & Alacak Takibi",
+      "provider": {
+        "@id": "https://sevengulhukuk.com.tr/#buro"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "İzmir"
+      },
+      "url": "https://sevengulhukuk.com.tr/icra-avukati-izmir.html",
+      "description": "İzmir Bayraklı'da ilamlı ve ilamsız icra takibi, çek ve senet tahsilatı, itirazın iptali, menfi tespit ve istirdat davalarında hukuki danışmanlık ve takip."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "İlamsız takipte borçlu ne kadar sürede itiraz edebilir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ödeme emrinin tebliğinden itibaren yedi gün içinde borca itiraz edilebilir (İİK m.62). İtiraz hâlinde takip durur; alacaklı itirazın iptali veya kaldırılması yoluna başvurabilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "İtirazın iptali davası için süre var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. İtirazın iptali davası, itirazın alacaklıya tebliğinden itibaren bir yıl içinde açılmalıdır (İİK m.67)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Çek ve senet için özel bir takip yolu var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Kanunun aradığı şartları taşıyan kambiyo senetleri için, kambiyo senetlerine özgü haciz yoluyla takip başlatılabilir."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana Sayfa",
+          "item": "https://sevengulhukuk.com.tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "İcra, İflas & Alacak Takibi",
+          "item": "https://sevengulhukuk.com.tr/icra-avukati-izmir.html"
+        }
+      ]
+    }
+  ]
 }
   </script>
 </head>
@@ -81,6 +169,7 @@
         <p class="lead">Alacağın tahsili için doğru takip yolunun seçilmesi ve itiraz sürelerinin kaçırılmaması gerekir. Hatalı seçilen yol zaman ve maliyet kaybına yol açabilir.</p>
         <h2>Çalışma alanlarımız</h2>
         <ul class="topic-list"><li><strong>İlamsız ve ilamlı icra takibi</strong><span>Mahkeme kararı bulunan ve bulunmayan alacaklar için takip başlatılması ve yürütülmesi.</span></li><li><strong>Çek, senet ve kambiyo takibi</strong><span>Kambiyo senetlerine özgü takip yoluyla alacağın tahsili.</span></li><li><strong>İtirazın iptali ve itirazın kaldırılması</strong><span>Borçlunun itirazı hâlinde takibin devamını sağlayacak dava ve başvurular.</span></li><li><strong>Menfi tespit ve istirdat</strong><span>Borçlu olunmadığının tespiti ve haksız ödenen bedelin geri alınması.</span></li><li><strong>Haciz ve tahsilat süreçleri</strong><span>Borçlunun mal varlığının araştırılması, haciz işlemleri ve satış süreci.</span></li></ul>
+        
         <h2>Süreç nasıl ilerler?</h2>
         <ol class="step-list"><li>Alacağın dayanağı belgelerin incelenmesi</li><li>Uygun takip yolunun seçilmesi</li><li>İtiraz hâlinde dava veya başvuru</li><li>Haciz ve tahsilat işlemlerinin yürütülmesi</li></ol>
         <h2>Sık sorulan sorular</h2>
