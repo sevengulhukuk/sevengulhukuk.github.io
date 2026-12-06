@@ -214,3 +214,11 @@ footer.site-footer { background: var(--navy); color: rgba(255,255,255,.7); paddi
   .contact-form-card { padding: 28px 20px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Makaleler */
+.articles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.article-card { border-top: 2px solid var(--navy); padding-top: 22px; }
+.article-cat { display: block; font-size: .7rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.article-card h3 { font-size: 1.55rem; margin-bottom: 12px; }
+.article-card p { font-size: .93rem; color: var(--text-dim); }
+@media (max-width: 1080px) { .articles-grid { grid-template-columns: 1fr; gap: 28px; } }
