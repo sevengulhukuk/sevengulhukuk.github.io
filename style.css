@@ -256,7 +256,7 @@ footer.site-footer { background: var(--navy); color: rgba(255,255,255,.7); paddi
 .topic-list span { color: var(--text-dim); font-size: .95rem; }
 .step-list { counter-reset: s; }
 .step-list li { counter-increment: s; position: relative; padding: 0 0 16px 52px; }
-.step-list li::before { content: counter(s); position: absolute; left: 0; top: -4px; font-family: var(--serif); font-size: 1.9rem; color: var(--accent); }
+.step-list li::before { content: counter(s); position: absolute; left: 0; top: -9px; line-height: 1.4; font-family: var(--serif); font-size: 1.9rem; color: var(--accent); }
 .prose .faq-list { max-width: none; }
 .side { position: sticky; top: 100px; display: grid; gap: 24px; }
 .side-card { background: var(--bg-alt); border: 1px solid var(--line); padding: 26px 24px; }

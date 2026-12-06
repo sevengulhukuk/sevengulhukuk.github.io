@@ -17,21 +17,109 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LegalService",
-  "name": "Sevengül Hukuki Danışmanlık ve Avukatlık Bürosu",
-  "url": "https://sevengulhukuk.com.tr/is-hukuku-avukati-izmir.html",
-  "description": "İzmir Bayraklı'da kıdem ve ihbar tazminatı, işe iade, fazla mesai alacağı, iş kazası tazminatı ve hizmet tespiti davalarında hukuki danışmanlık ve temsil.",
-  "telephone": "+902324618857",
-  "areaServed": "İzmir",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Adalet Mah. Haydar Aliyev Cad. No:42 K:3 D:5",
-    "addressLocality": "Bayraklı",
-    "addressRegion": "İzmir",
-    "postalCode": "35530",
-    "addressCountry": "TR"
-  },
-  "serviceType": "İş & Sosyal Güvenlik Hukuku"
+  "@graph": [
+    {
+      "@type": "LegalService",
+      "@id": "https://sevengulhukuk.com.tr/#buro",
+      "name": "Sevengül Hukuki Danışmanlık ve Avukatlık Bürosu",
+      "url": "https://sevengulhukuk.com.tr/",
+      "image": "https://sevengulhukuk.com.tr/logo.jpg",
+      "telephone": "+902324618857",
+      "email": "muratsevengul70@gmail.com",
+      "areaServed": {
+        "@type": "City",
+        "name": "İzmir"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Adalet Mah. Haydar Aliyev Cad. Müzeyyen Hanım Apt. A Blok No:42 K:3 D:5",
+        "addressLocality": "Bayraklı",
+        "addressRegion": "İzmir",
+        "postalCode": "35530",
+        "addressCountry": "TR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.457816,
+        "longitude": 27.175114
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      "sameAs": [
+        "https://www.instagram.com/sevengulhukuk/"
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "İzmir İş Hukuku ve Tazminat Avukatı",
+      "serviceType": "İş & Sosyal Güvenlik Hukuku",
+      "provider": {
+        "@id": "https://sevengulhukuk.com.tr/#buro"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "İzmir"
+      },
+      "url": "https://sevengulhukuk.com.tr/is-hukuku-avukati-izmir.html",
+      "description": "İzmir Bayraklı'da kıdem ve ihbar tazminatı, işe iade, fazla mesai alacağı, iş kazası tazminatı ve hizmet tespiti davalarında hukuki danışmanlık ve temsil."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "İşe iade için ne kadar süre içinde başvurulmalı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Feshin bildirildiği tarihten itibaren bir ay içinde arabulucuya başvurulması gerekir. Arabuluculuk sonunda anlaşma sağlanamazsa, son tutanağın düzenlenmesinden itibaren iki hafta içinde dava açılır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kıdem tazminatı hangi hâllerde alınabilir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Şartlar iş sözleşmesinin hangi şekilde sona erdiğine göre değişir. Genel olarak işçinin en az bir yıl çalışmış olması aranır; haklı nedenle fesih, işveren feshi, emeklilik gibi hâllerde tazminat doğabilir. Somut durum için belgelerin incelenmesi gerekir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "İşçilik alacaklarında zamanaşımı var mı?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. İşçilik alacakları için genel olarak beş yıllık zamanaşımı uygulanır; alacak kalemine göre farklılık gösterebilir."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Ana Sayfa",
+          "item": "https://sevengulhukuk.com.tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "İş & Sosyal Güvenlik Hukuku",
+          "item": "https://sevengulhukuk.com.tr/is-hukuku-avukati-izmir.html"
+        }
+      ]
+    }
+  ]
 }
   </script>
 </head>
@@ -81,6 +169,7 @@
         <p class="lead">İşçi ve işveren arasındaki uyuşmazlıklarda süreler ve usul kuralları çok önemlidir. Birçok iş davasında dava açmadan önce arabulucuya başvurmak zorunludur.</p>
         <h2>Çalışma alanlarımız</h2>
         <ul class="topic-list"><li><strong>Kıdem ve ihbar tazminatı</strong><span>İş sözleşmesinin sona erme şekline göre tazminat haklarının belirlenmesi ve talep edilmesi.</span></li><li><strong>İşe iade davaları</strong><span>Geçerli neden olmaksızın yapılan fesihlere karşı arabuluculuk ve dava süreçleri.</span></li><li><strong>Fazla mesai, yıllık izin ve ücret alacakları</strong><span>Ödenmeyen ücret ve işçilik alacaklarının hesaplanması ve tahsili.</span></li><li><strong>İş kazası ve meslek hastalığı</strong><span>Maddi ve manevi tazminat ile sürekli iş göremezlik taleplerinin takibi.</span></li><li><strong>Hizmet tespiti ve sigortasız çalışma</strong><span>Fiilen çalışılan sürelerin kayda geçirilmesi için açılan davalar.</span></li></ul>
+        
         <h2>Süreç nasıl ilerler?</h2>
         <ol class="step-list"><li>İş sözleşmesi, bordro ve SGK kayıtlarının incelenmesi</li><li>Sürelerin ve arabuluculuk zorunluluğunun kontrolü</li><li>Arabuluculuk başvurusu ve gerekirse dava</li><li>Bilirkişi hesaplaması ve sonucun takibi</li></ol>
         <h2>Sık sorulan sorular</h2>
