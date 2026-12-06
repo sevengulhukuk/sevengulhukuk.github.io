@@ -1,9 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.sevengulhukuk.com.tr/</loc>
-    <lastmod>2026-07-16</lastmod>
+    <loc>https://sevengulhukuk.com.tr/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://sevengulhukuk.com.tr/gayrimenkul-avukati-izmir.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sevengulhukuk.com.tr/bosanma-avukati-izmir.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sevengulhukuk.com.tr/ceza-avukati-izmir.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sevengulhukuk.com.tr/is-hukuku-avukati-izmir.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sevengulhukuk.com.tr/ticaret-hukuku-avukati-izmir.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sevengulhukuk.com.tr/icra-avukati-izmir.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sevengulhukuk.com.tr/arabuluculuk-dava-sarti.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sevengulhukuk.com.tr/tapu-iptal-ve-tescil-davasi.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sevengulhukuk.com.tr/anlasmali-ve-cekismeli-bosanma.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sevengulhukuk.com.tr/kira-artisi-ve-tahliye.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sevengulhukuk.com.tr/tutuklamaya-itiraz.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sevengulhukuk.com.tr/ilamsiz-icra-takibine-itiraz.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sevengulhukuk.com.tr/kvkk.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
