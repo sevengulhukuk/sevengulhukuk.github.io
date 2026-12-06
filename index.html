@@ -17,10 +17,10 @@
   <meta name="twitter:image" content="https://sevengulhukuk.com.tr/og.png">
   <link rel="canonical" href="https://sevengulhukuk.com.tr">
 
-  <!-- Google Fonts: Cinzel & Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
   
   <!-- CSS Dosyası -->
   <link rel="stylesheet" href="style.css">
@@ -62,37 +62,17 @@
 </head>
 <body>
 
-  <!-- ==================== 1. SİNEMATİK AÇILIŞ ANİMASYONU (INTRO SCREEN) ==================== -->
-  <div id="introScreen" class="intro-overlay fade-out" style="display: none;">
-    <div class="intro-backdrop"></div>
-    <div class="intro-container">
-      
-      <!-- Logo Kutusu (Küçükten Büyüyerek Parlayan Lüks Animasyon) -->
-      <div class="intro-logo-wrapper" id="introLogoWrapper">
-        <img src="logo.jpg" alt="Sevengül Hukuki Danışmanlık" class="intro-logo-img">
-        <div class="intro-logo-glow"></div>
-      </div>
-
-      <!-- Karşılama Başlığı -->
-      <div class="intro-text-wrapper" id="introTextWrapper">
-        <h2 class="intro-title">SEVENGÜL HUKUK HİZMETLERİ</h2>
-        <p class="intro-subtitle">Hukuki Danışmanlık ve Avukatlık</p>
-      </div>
-
-      <!-- Yükleme Göstergesi & Hızlı Geç Butonu -->
-      <div class="intro-footer">
-        <div class="intro-progress-bar">
-          <div class="intro-progress-fill"></div>
-        </div>
-        <button id="skipIntroBtn" class="intro-skip-btn" title="Siteye Giriş Yap">
-          <span>Siteye Giriş Yap</span> ⏭
-        </button>
-      </div>
-
+  <!-- ==================== 2. HEADER & NAVİGASYON ==================== -->
+    <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span class="top-bar-left"><span id="hoursStatus" class="hours-status" aria-live="polite"></span><span class="top-bar-addr">Adalet Mah. Haydar Aliyev Cad. No:42 K:3, Bayraklı / İzmir</span></span>
+      <span class="top-bar-links">
+        <a href="tel:+902324618857">+90 (232) 461 88 57</a>
+        <a href="mailto:muratsevengul70@gmail.com">muratsevengul70@gmail.com</a>
+      </span>
     </div>
   </div>
 
-  <!-- ==================== 2. HEADER & NAVİGASYON ==================== -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       
@@ -103,7 +83,7 @@
         </div>
         <div class="brand-text">
           <h1>SEVENGÜL HUKUK</h1>
-          <span>Hukuki Danışmanlık &amp; Avukatlık</span>
+          <span>Hukuki Danışmanlık &amp; Avukatlık Bürosu</span>
         </div>
       </a>
 
@@ -115,20 +95,16 @@
           <li><a href="#hizmetler">Faaliyet Alanları</a></li>
           <li><a href="#surec">Hukuki Süreç</a></li>
           <li><a href="#ekip">Ekibimiz</a></li>
-          <li><a href="#yorumlar">Yorumlar</a></li>
+          <li><a href="#yayinlar">Yayınlar</a></li>
           <li><a href="#iletisim">İletişim</a></li>
         </ul>
       </nav>
 
       <!-- Eylemler (Arama & Tema) -->
       <div class="header-actions">
-        <a href="tel:+902324618857" class="btn-call-header">
-          <span>📞</span>
-          <span>(0232) 461 88 57</span>
+        <a href="tel:+902324618857" class="btn-call-header"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+          <span>Bize Ulaşın</span>
         </a>
-        <button id="themeToggleBtn" class="btn-theme-toggle" title="Açık / Koyu Tema">
-          <span class="theme-icon">🌙</span>
-        </button>
         <button id="navToggleBtn" class="nav-toggle-btn" aria-label="Menüyü Aç/Kapat">
           <span></span>
           <span></span>
@@ -145,38 +121,27 @@
       
       <!-- Sol Manşet Metinleri -->
       <div class="hero-content">
-        <div class="hero-badge">İzmir Bayraklı • 30 Yıllık Hukuki Tecrübe</div>
-        <h1 class="hero-title">
-      Haklarınızın Korunmasında<br>
-      <strong style="display:inline-block; color:var(--gold); font-style:normal; letter-spacing:.02em;">Güvenilir &amp; Kararlı</strong><br>
-      Hukuki Destek.        </h1>
+        <div class="hero-badge">İzmir · 30 Yıllık Tecrübe</div>
+        <h1 class="hero-title">Haklarınızın korunmasında güvenilir ve kararlı hukuki destek.</h1>
         <p class="hero-desc">
           Gayrimenkul, aile &amp; boşanma, ceza, iş ve ticaret hukuku uyuşmazlıklarında; müvekkillerimizin hak ve menfaatlerini 30 yılı aşkın mesleki tecrübe, şeffaf iletişim ve stratejik yaklaşımla savunuyoruz.
         </p>
         
         <div class="hero-buttons">
           <a href="#iletisim" class="btn-primary">
-            <span>⚖️</span>
-            <span>Ön Görüşme &amp; Randevu Al</span>
+            <span>Randevu Alın</span>
           </a>
           <a href="https://wa.me/905336690730?text=Merhaba,%20hukuki%20dan%C4%B1%C5%9Fmanl%C4%B1k%20almak%20istiyorum." target="_blank" rel="noopener" class="btn-outline">
-            <span>💬</span>
-            <span>WhatsApp ile Danışın</span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.52 3.45A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.4"/></svg><span>WhatsApp ile Yazın</span>
           </a>
         </div>
 
         <div class="hero-trust-bar">
           <div class="trust-item">
-            <span class="icon">🏛️</span>
             <span>İzmir Barosu Kayıtlı</span>
           </div>
           <div class="trust-item">
-            <span class="icon">🔒</span>
             <span>%100 Gizlilik &amp; Etik İlkeler</span>
-          </div>
-          <div class="trust-item">
-            <span class="icon">📊</span>
-            <span>3500+ Çözülen Uyuşmazlık</span>
           </div>
         </div>
       </div>
@@ -197,12 +162,8 @@
             <div class="stat-lbl">Yıllık Mesleki Deneyim</div>
           </div>
           <div class="stat-box">
-            <div class="stat-val">3.500+</div>
-            <div class="stat-lbl">Dava &amp; Danışmanlık</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val">%98</div>
-            <div class="stat-lbl">Müvekkil Memnuniyeti</div>
+            <div class="stat-val">İzmir</div>
+            <div class="stat-lbl">Bayraklı · Adliye Yakını</div>
           </div>
           <div class="stat-box">
             <div class="stat-val">6+</div>
@@ -225,25 +186,21 @@
 
       <div class="why-grid">
         <div class="why-card">
-          <div class="why-icon-box">🏛️</div>
           <h3>30 Yıllık Köklü Tecrübe</h3>
           <p>Yılların getirdiği derin mahkeme pratiği, güncel içtihat hakimiyeti ve mevzuat tecrübesiyle davalarınızı sağlam temellere oturtuyoruz.</p>
         </div>
 
         <div class="why-card">
-          <div class="why-icon-box">📊</div>
           <h3>Şeffaf Bilgilendirme</h3>
           <p>Davanızın her aşamasında (dilekçeler, duruşmalar, bilirkişi raporları) düzenli ve açık raporlamalarla tam kontrol sağlıyoruz.</p>
         </div>
 
         <div class="why-card">
-          <div class="why-icon-box">🎯</div>
           <h3>Sonuç Odaklı Strateji</h3>
           <p>Her uyuşmazlığın kendine özgü dinamiklerini analiz ederek, en hızlı ve lehinize olan hukuki çözüm yol haritasını kurguluyoruz.</p>
         </div>
 
         <div class="why-card">
-          <div class="why-icon-box">🔒</div>
           <h3>Yüksek Gizlilik &amp; Etik</h3>
           <p>Avukatlık Meslek Kuralları ve KVKK standartlarında, müvekkil ticari ve şahsi sırlarını en üst düzeyde koruyoruz.</p>
         </div>
@@ -269,7 +226,6 @@
           <div>
             <div class="service-card-top">
               <span class="service-num">01</span>
-              <span class="service-icon">🏢</span>
             </div>
             <h3>Gayrimenkul &amp; Tapu Hukuku</h3>
             <p>Tapu iptal ve tescil davaları, ecrimisil (haksız işgal), ortaklığın giderilmesi (izale-i şüyu), kentsel dönüşüm, kat mülkiyeti ve tahliye/kira uyuşmazlıkları.</p>
@@ -279,6 +235,7 @@
             <span class="service-tag">İzale-i Şüyu</span>
             <span class="service-tag">Kira &amp; Tahliye</span>
           </div>
+          <a class="card-link" href="gayrimenkul-avukati-izmir.html">Ayrıntılı bilgi →</a>
         </div>
 
         <!-- 2. Aile & Boşanma -->
@@ -286,7 +243,6 @@
           <div>
             <div class="service-card-top">
               <span class="service-num">02</span>
-              <span class="service-icon">💍</span>
             </div>
             <h3>Aile &amp; Boşanma Hukuku</h3>
             <p>Anlaşmalı ve çekişmeli boşanma davaları, velayet, nafaka, maddi ve manevi tazminat talepleri, mal rejimi tasfiyesi ve soybağı davaları.</p>
@@ -296,6 +252,7 @@
             <span class="service-tag">Velayet &amp; Nafaka</span>
             <span class="service-tag">Mal Paylaşımı</span>
           </div>
+          <a class="card-link" href="bosanma-avukati-izmir.html">Ayrıntılı bilgi →</a>
         </div>
 
         <!-- 3. Ceza Hukuku -->
@@ -303,7 +260,6 @@
           <div>
             <div class="service-card-top">
               <span class="service-num">03</span>
-              <span class="service-icon">🚨</span>
             </div>
             <h3>Ceza Hukuku &amp; Savunma</h3>
             <p>Soruşturma ve kovuşturma aşamalarında şüpheli/sanık müdafiliği, müşteki/katılan vekilliği, Ağır Ceza ve Asliye Ceza Mahkemelerinde savunma stratejisi.</p>
@@ -313,6 +269,7 @@
             <span class="service-tag">Soruşturma</span>
             <span class="service-tag">Tutukluluk İtirazı</span>
           </div>
+          <a class="card-link" href="ceza-avukati-izmir.html">Ayrıntılı bilgi →</a>
         </div>
 
         <!-- 4. İş Hukuku -->
@@ -320,7 +277,6 @@
           <div>
             <div class="service-card-top">
               <span class="service-num">04</span>
-              <span class="service-icon">💼</span>
             </div>
             <h3>İş &amp; Sosyal Güvenlik Hukuku</h3>
             <p>Kıdem, ihbar tazminatı, fazla mesai alacakları, işe iade davaları, iş kazası tazminatları ve hizmet tespiti uyuşmazlıklarında uzman temsil.</p>
@@ -330,6 +286,7 @@
             <span class="service-tag">İşe İade</span>
             <span class="service-tag">İş Kazası</span>
           </div>
+          <a class="card-link" href="is-hukuku-avukati-izmir.html">Ayrıntılı bilgi →</a>
         </div>
 
         <!-- 5. Ticaret & Şirketler -->
@@ -337,7 +294,6 @@
           <div>
             <div class="service-card-top">
               <span class="service-num">05</span>
-              <span class="service-icon">📈</span>
             </div>
             <h3>Ticaret &amp; Şirketler Hukuku</h3>
             <p>Şirket kuruluşu, sözleşme hazırlama ve inceleme, haksız rekabet, şirket ortaklık uyuşmazlıkları ve ticari alacak davalarının takibi.</p>
@@ -347,6 +303,7 @@
             <span class="service-tag">Şirket Danışmanlığı</span>
             <span class="service-tag">Haksız Rekabet</span>
           </div>
+          <a class="card-link" href="ticaret-hukuku-avukati-izmir.html">Ayrıntılı bilgi →</a>
         </div>
 
         <!-- 6. İcra & Alacak -->
@@ -354,7 +311,6 @@
           <div>
             <div class="service-card-top">
               <span class="service-num">06</span>
-              <span class="service-icon">⚡</span>
             </div>
             <h3>İcra, İflas &amp; Alacak Takibi</h3>
             <p>İlamlı ve ilamsız icra takipleri, çek/senet/fatura tahsilatı, menfi tespit ve istirdat davaları, haciz ve tahsilat süreçlerinin hızlı yönetimi.</p>
@@ -364,6 +320,7 @@
             <span class="service-tag">Alacak Tahsili</span>
             <span class="service-tag">Menfi Tespit</span>
           </div>
+          <a class="card-link" href="icra-avukati-izmir.html">Ayrıntılı bilgi →</a>
         </div>
 
       </div>
@@ -434,7 +391,7 @@
             <img src="assets/murat-sevengul.jpeg" alt="Av. Murat Sevengül">
           </div>
           <h3>Av. Murat Sevengül</h3>
-          <div class="team-role">Kurucu Avukat • 30 Yıllık Tecrübe</div>
+          <div class="team-role">Kurucu Avukat · 30 Yıllık Tecrübe</div>
           <p>
             İzmir Barosu bünyesinde 30 yılı aşkın süredir Gayrimenkul Hukuku, Ağır Ceza ve Ticaret Hukuku davalarında müvekkillerine güvenilir hukuki danışmanlık ve dava takibi sunmaktadır.
           </p>
@@ -469,78 +426,52 @@
     </div>
   </section>
 
-  <!-- ==================== 9. MÜVEKKİL YORUMLARI ==================== -->
-  <section class="page-section" id="yorumlar">
+  <!-- ==================== YAYINLAR / MAKALELER ==================== -->
+  <section class="page-section" id="yayinlar">
     <div class="container">
-      
       <div class="section-header">
-        <span class="section-tag">DENEYİMLER VE REFERANSLAR</span>
-        <h2 class="section-title">Müvekkil Yorumları</h2>
-        <p class="section-desc">Büromuzdan hukuki danışmanlık ve dava desteği alan müvekkillerimizin paylaşımları.</p>
+        <span class="section-tag">BİLGİ NOTLARI</span>
+        <h2 class="section-title">Yayınlar &amp; Makaleler</h2>
+        <p class="section-desc">Sık karşılaşılan hukuki konulara ilişkin genel bilgilendirme yazıları. Somut olayınız için mutlaka bir avukata danışınız.</p>
       </div>
-
-      <div class="testimonials-grid" id="testimonialsList">
-        
-        <div class="testimonial-card">
-          <div class="t-stars">★★★★★</div>
-          <p class="t-text">
-            "Yıllardır çözülemeyen miras ve tapu iptal davamızı Murat Bey ve ekibi çok titiz bir çalışmayla lehimize sonuçlandırdı. Süreç boyunca her gelişmeden anında haberdar edildik. Teşekkürler."
-          </p>
-          <div class="t-author">Ahmet K.</div>
-          <div class="t-topic">Gayrimenkul &amp; Tapu Davası</div>
-        </div>
-
-        <div class="testimonial-card">
-          <div class="t-stars">★★★★★</div>
-          <p class="t-text">
-            "Şirketimizin ticari sözleşmeleri ve alacak tahsilat süreçlerinde profesyonellikleriyle bize büyük güven verdiler. İzmir'de gözünüz kapalı danışabileceğiniz saygın bir hukuk bürosu."
-          </p>
-          <div class="t-author">Selin T.</div>
-          <div class="t-topic">Ticaret &amp; Alacak Takibi</div>
-        </div>
-
-        <div class="testimonial-card">
-          <div class="t-stars">★★★★★</div>
-          <p class="t-text">
-            "Boşanma ve velayet sürecimde hem hukuki bilgileri hem de insani yaklaşımlarıyla yanımda oldular. Haklarımı eksiksiz korudular, tüm ekibe minnettarım."
-          </p>
-          <div class="t-author">Merve D.</div>
-          <div class="t-topic">Aile &amp; Boşanma Hukuku</div>
-        </div>
-
+      <div class="articles-grid">
+        <article class="article-card">
+          <span class="article-cat">Ticaret &amp; İş Hukuku</span>
+          <h3><a href="arabuluculuk-dava-sarti.html">Arabuluculuk Dava Şartı Nedir?</a></h3>
+          <p>Kanunda sayılan bazı uyuşmazlıklarda dava açmadan önce arabulucuya başvurmak zorunludur. Başvurulmadan açılan dava, usulden reddedilebilir.</p>
+          <a class="card-link" href="arabuluculuk-dava-sarti.html">Yazının devamı →</a>
+        </article>
+        <article class="article-card">
+          <span class="article-cat">Gayrimenkul Hukuku</span>
+          <h3><a href="tapu-iptal-ve-tescil-davasi.html">Tapu İptal ve Tescil Davasında Temel Adımlar</a></h3>
+          <p>Tapu kaydındaki hukuka aykırılığın giderilmesi için açılan bu davada tapu kayıtları ve ödeme belgeleri gibi deliller dosyanın temelini oluşturur.</p>
+          <a class="card-link" href="tapu-iptal-ve-tescil-davasi.html">Yazının devamı →</a>
+        </article>
+        <article class="article-card">
+          <span class="article-cat">Aile Hukuku</span>
+          <h3><a href="anlasmali-ve-cekismeli-bosanma.html">Anlaşmalı ve Çekişmeli Boşanma Farkı</a></h3>
+          <p>Eşler boşanma ve sonuçları üzerinde uzlaşırsa süreç genellikle daha kısa sürer. Uzlaşma yoksa kusur, velayet, nafaka ve mal rejimi mahkemece ayrıca değerlendirilir.</p>
+          <a class="card-link" href="anlasmali-ve-cekismeli-bosanma.html">Yazının devamı →</a>
+        </article>
+        <article class="article-card">
+          <span class="article-cat">Gayrimenkul Hukuku</span>
+          <h3><a href="kira-artisi-ve-tahliye.html">Kira Artışı ve Tahliye: Temel Bilgiler</a></h3>
+          <p>Kira artışı ve tahliye taleplerinde Türk Borçlar Kanunu&#x27;ndaki sınırlar ve süreler belirleyicidir.</p>
+          <a class="card-link" href="kira-artisi-ve-tahliye.html">Yazının devamı →</a>
+        </article>
+        <article class="article-card">
+          <span class="article-cat">Ceza Hukuku</span>
+          <h3><a href="tutuklamaya-itiraz.html">Tutuklamaya İtiraz: Süre ve Başvuru Yolu</a></h3>
+          <p>Tutuklama kararına karşı itiraz süresi kısadır. Süre ve başvuru yolu hakkında genel bilgi.</p>
+          <a class="card-link" href="tutuklamaya-itiraz.html">Yazının devamı →</a>
+        </article>
+        <article class="article-card">
+          <span class="article-cat">İcra Hukuku</span>
+          <h3><a href="ilamsiz-icra-takibine-itiraz.html">İlamsız İcra Takibine İtiraz Nasıl Yapılır?</a></h3>
+          <p>İlamsız icra takibinde ödeme emrine itiraz süresi yedi gündür. İtirazın sonuçları ve alacaklının yolları hakkında genel bilgi.</p>
+          <a class="card-link" href="ilamsiz-icra-takibine-itiraz.html">Yazının devamı →</a>
+        </article>
       </div>
-
-      <!-- Yorum Bırakma Formu -->
-      <div class="review-cta-box review-form-box">
-        <div class="review-cta-text">
-          <h3>Yorum &amp; Değerlendirme Bırakın</h3>
-          <p>Form gönderildiğinde yorumunuz e-posta uygulamanızda hazırlanır.</p>
-        </div>
-        <form id="reviewForm" class="review-form">
-          <div class="form-group">
-            <label for="reviewName">Adınız *</label>
-            <input id="reviewName" class="form-control" type="text" required>
-          </div>
-          <div class="form-group">
-            <label for="reviewRating">Değerlendirmeniz *</label>
-            <select id="reviewRating" class="form-control" required>
-              <option value="" selected disabled>Puan seçiniz</option>
-              <option value="5">5 yıldız</option>
-              <option value="4">4 yıldız</option>
-              <option value="3">3 yıldız</option>
-              <option value="2">2 yıldız</option>
-              <option value="1">1 yıldız</option>
-            </select>
-          </div>
-          <div class="form-group review-message-field">
-            <label for="reviewMessage">Yorumunuz *</label>
-            <textarea id="reviewMessage" class="form-control" required></textarea>
-          </div>
-          <button type="submit" class="btn-outline review-submit"><span>✉️</span><span>Yorumu Gönder</span></button>
-          <div id="reviewStatusMsg" class="mail-form-note" aria-live="polite"></div>
-        </form>
-      </div>
-
     </div>
   </section>
 
@@ -617,7 +548,7 @@
         <div class="contact-info-card">
           
           <div class="info-item">
-            <div class="info-icon-box">📍</div>
+            
             <div class="info-details">
               <h4>Büro Adresi</h4>
               <p>Adalet Mah. Haydar Aliyev Cad. Müzeyyen Hanım Apt. A Blok No:42 K:3 D:5, Bayraklı / İZMİR</p>
@@ -626,7 +557,7 @@
           </div>
 
           <div class="info-item">
-            <div class="info-icon-box">📞</div>
+            
             <div class="info-details">
               <h4>Telefon &amp; Santral</h4>
               <p><a href="tel:+902324618857">0 (232) 461 88 57</a></p>
@@ -634,7 +565,7 @@
           </div>
 
           <div class="info-item">
-            <div class="info-icon-box">💬</div>
+            
             <div class="info-details">
               <h4>WhatsApp Hattı</h4>
               <p><a href="https://wa.me/905336690730" target="_blank" rel="noopener">0 (533) 669 07 30</a></p>
@@ -642,7 +573,7 @@
           </div>
 
           <div class="info-item">
-            <div class="info-icon-box">✉️</div>
+            
             <div class="info-details">
               <h4>E-Posta</h4>
               <p><a href="mailto:muratsevengul70@gmail.com">muratsevengul70@gmail.com</a></p>
@@ -650,7 +581,7 @@
           </div>
 
           <div class="info-item">
-            <div class="info-icon-box">📷</div>
+            
             <div class="info-details">
               <h4>Instagram</h4>
               <p><a href="https://www.instagram.com/sevengulhukuk/" target="_blank" rel="noopener">@sevengulhukuk</a></p>
@@ -658,7 +589,7 @@
           </div>
 
           <div class="info-item">
-            <div class="info-icon-box">⏰</div>
+            
             <div class="info-details">
               <h4>Çalışma Saatleri</h4>
               <p>09.00 – 18.00</p>
@@ -703,14 +634,18 @@
               </select>
             </div>
 
+            <div id="extraFields" class="extra-fields" aria-live="polite"></div>
+
             <div class="form-group">
               <label for="formMesaj">Uyuşmazlık Özeti / Mesajınız *</label>
               <textarea id="formMesaj" class="form-control" placeholder="Kısaca durumunuzu ve talebinizi açıklayınız..." required=""></textarea>
             </div>
 
+            <label class="check-row"><input type="checkbox" id="formKvkk" required>
+              <span><a href="kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okudum; verilerimin talebime dönüş yapılması amacıyla işlenmesini ve e-posta hizmet sağlayıcısı aracılığıyla iletilmesini kabul ediyorum. *</span></label>
+
             <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
-              <span>✉️</span>
-              <span>Danışmanlık Talebini Gönder</span>
+              <span>Talebi Gönder</span>
             </button>
 
             <div id="formStatusMsg" style="margin-top: 14px; font-size: 0.9rem; text-align: center; display: none;"></div>
@@ -751,19 +686,14 @@
             <li><a href="#hizmetler">Faaliyet Alanları</a></li>
             <li><a href="#surec">Hukuki Süreç</a></li>
             <li><a href="#ekip">Ekibimiz</a></li>
+            <li><a href="#yayinlar">Yayınlar</a></li>
+            <li><a href="kvkk.html">KVKK &amp; Gizlilik</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>Uzmanlıklar</h4>
-          <ul>
-            <li><a href="#hizmetler">Gayrimenkul Hukuku</a></li>
-            <li><a href="#hizmetler">Boşanma &amp; Aile Hukuku</a></li>
-            <li><a href="#hizmetler">Ağır Ceza Hukuku</a></li>
-            <li><a href="#hizmetler">İş &amp; Tazminat Hukuku</a></li>
-            <li><a href="#hizmetler">Ticaret Hukuku</a></li>
-            <li><a href="#hizmetler">İcra &amp; Alacak Takibi</a></li>
-          </ul>
+          <ul><li><a href="gayrimenkul-avukati-izmir.html">Gayrimenkul &amp; Tapu Hukuku</a></li><li><a href="bosanma-avukati-izmir.html">Aile &amp; Boşanma Hukuku</a></li><li><a href="ceza-avukati-izmir.html">Ceza Hukuku &amp; Savunma</a></li><li><a href="is-hukuku-avukati-izmir.html">İş &amp; Sosyal Güvenlik Hukuku</a></li><li><a href="ticaret-hukuku-avukati-izmir.html">Ticaret &amp; Şirketler Hukuku</a></li><li><a href="icra-avukati-izmir.html">İcra, İflas &amp; Alacak Takibi</a></li></ul>
         </div>
 
         <div class="footer-col">
@@ -777,13 +707,12 @@
 
       </div>
 
+            <div class="legal-note">
+        <strong>Bilgilendirme ve Reklam Yasağı Uyarısı</strong>
+        <p>Bu internet sitesi, Türkiye Barolar Birliği Avukatlık Meslek Kuralları ve reklam yasağına ilişkin düzenlemeler gözetilerek yalnızca bilgilendirme amacıyla hazırlanmıştır. Sitedeki içerikler hukuki görüş veya danışmanlık niteliği taşımaz, avukat–müvekkil ilişkisi kurmaz; müvekkil kazanma veya iş sağlama amacı taşımaz. Her uyuşmazlık kendi koşulları içinde değerlendirilmelidir; somut olayınız için bir avukata danışınız.</p>
+      </div>
       <div class="footer-bottom">
-        <div>
-          © 2026 Sevengül Hukuki Danışmanlık ve Avukatlık Bürosu. Tüm hakları saklıdır.
-        </div>
-        <div style="font-size: 0.78rem; color: var(--text-faint);">
-          * Bu sitede yer alan bilgiler Türkiye Barolar Birliği Meslek Kuralları uyarınca yalnızca bilgilendirme amaçlıdır; reklam niteliği taşımaz.
-        </div>
+        <div>© 2026 Sevengül Hukuki Danışmanlık ve Avukatlık Bürosu. Tüm hakları saklıdır. · <a href="kvkk.html">KVKK Aydınlatma Metni</a></div>
         <div class="site-credit"><a href="https://www.instagram.com/mehmetcckci/?__d=11" target="_blank" rel="noopener">website by MÇ</a></div>
       </div>
 
@@ -793,13 +722,13 @@
   <!-- ==================== 13. SABİT FLOATING EYLEMLER ==================== -->
   <div class="floating-buttons">
     <a href="https://wa.me/905336690730?text=Merhaba,%20hukuki%20dan%C4%B1%C5%9Fmanl%C4%B1k%20almak%20istiyorum." target="_blank" rel="noopener" class="float-btn whatsapp" title="WhatsApp ile Yazın">
-      <span>💬</span>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.52 3.45A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.4"/></svg>
     </a>
     <a href="tel:+902324618857" class="float-btn call" title="Doğrudan Arayın">
-      <span>📞</span>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
     </a>
     <button id="scrollToTopBtn" class="float-btn top" title="Yukarı Çık">
-      <span>▲</span>
+      <span>↑</span>
     </button>
   </div>
 
