@@ -59,7 +59,7 @@ section.hero-section::before { content: ""; position: absolute; inset: 0; backgr
 .trust-item::before { content: ""; width: 5px; height: 5px; background: var(--accent); transform: rotate(45deg); }
 .hero-card-panel { position: relative; border-top: 1px solid var(--line-dark); }
 .card-logo-center, .card-center-text { display: none; }
-.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
 .stat-box { padding: 34px 20px; text-align: left; border-right: 1px solid var(--line-dark); }
 .stat-box:first-child { padding-left: 0; }
 .stat-box:last-child { border-right: 0; }
@@ -200,7 +200,7 @@ footer.site-footer { background: var(--navy); color: rgba(255,255,255,.7); paddi
   .nav-toggle-btn { display: flex; }
   .btn-call-header { display: none; }
   .team-grid, .contact-grid { grid-template-columns: 1fr; }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid { grid-template-columns: 1fr; }
   .stat-box { padding-left: 0; border-right: 0; border-bottom: 1px solid var(--line-dark); }
   section.hero-section { padding-top: 70px; }
   section.page-section { padding: 70px 0; }
