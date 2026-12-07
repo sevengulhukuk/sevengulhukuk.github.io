@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', function () {
           throw new Error('failed');
         }
       }).catch(function () {
-        show('Talebiniz otomatik gönderilemedi. E-posta uygulamanız açılıyor, lütfen mesajı gönderin veya bizi arayın: 0 (232) 461 88 57', 'err');
+        show('Talebiniz otomatik gönderilemedi. E-posta uygulamanız açılıyor, lütfen mesajı gönderin veya bizi arayın: 0 (506) 764 35 49', 'err');
         mailtoFallback();
       }).then(function () {
         btn.disabled = false;
