@@ -11,25 +11,67 @@
 <link rel="icon" href="../favicon-32.png">
 <title>Süre Bekçisi</title>
 <style>
-:root{--navy:#0B1F3A;--accent:#9C7A3C;--bg:#F5F3EE;--card:#fff;--line:#E3DED3;--text:#1B2433;--dim:#566074;--red:#B42318;--amber:#B54708;--green:#067647}
+:root{--navy:#0B1F3A;--accent:#9C7A3C;--bg:#F5F3EE;--card:#fff;--line:#E3DED3;--text:#1B2433;--dim:#566074;--red:#B42318;--redbg:#FEE4E2;--amber:#B54708;--amberbg:#FEF0C7;--green:#067647;--side:250px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding-bottom:40px}
-header{background:var(--navy);color:#fff;padding:18px 16px 16px;padding-top:max(18px,env(safe-area-inset-top))}
-header h1{font-family:Georgia,serif;font-size:1.5rem;font-weight:600;letter-spacing:.03em}
-header p{font-size:.8rem;opacity:.75}
-main{max-width:720px;margin:0 auto;padding:14px}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+button{font:inherit;font-size:.9rem;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;background:var(--navy);color:#fff}
+button.ghost{background:transparent;color:var(--navy);border:1px solid var(--line)}
+button.small,a.small{padding:6px 10px;font-size:.8rem}
+a.small{display:inline-block;border:1px solid var(--line);border-radius:8px;color:var(--navy);text-decoration:none}
+.hidden{display:none!important}
+
+/* Kenar menüsü */
+aside{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--navy);color:#fff;display:flex;flex-direction:column;padding:20px 14px;padding-top:max(20px,env(safe-area-inset-top));z-index:50;overflow-y:auto;transition:transform .25s}
+aside .brand{font-family:Georgia,serif;font-size:1.35rem;font-weight:600;letter-spacing:.03em;padding:0 8px}
+aside .brand small{display:block;font-family:system-ui,sans-serif;font-size:.68rem;font-weight:400;opacity:.65;letter-spacing:.04em;margin-top:2px}
+aside h4{font-size:.66rem;text-transform:uppercase;letter-spacing:.14em;opacity:.55;margin:22px 8px 6px;font-weight:600}
+aside button.nav{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;color:rgba(255,255,255,.85);padding:10px;margin-bottom:2px;border-radius:8px}
+aside button.nav:hover{background:rgba(255,255,255,.08)}
+aside button.nav.active{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+aside button.nav .count{margin-left:auto;background:var(--red);color:#fff;font-size:.7rem;font-weight:700;border-radius:20px;padding:1px 7px}
+aside .tatil{margin-top:auto;padding:12px 10px 0;font-size:.75rem;opacity:.8;border-top:1px solid rgba(255,255,255,.12)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40}
+.topbar{display:none}
+main{margin-left:var(--side);padding:20px;max-width:calc(820px + var(--side))}
+@media (max-width:899px){
+  aside{transform:translateX(-100%);box-shadow:4px 0 20px rgba(0,0,0,.2)}
+  body.menu-open aside{transform:none}
+  .topbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top))}
+  .topbar button{background:transparent;font-size:1.4rem;padding:4px 10px}
+  .topbar b{font-family:Georgia,serif;font-size:1.15rem;flex:1}
+  .topbar span{font-weight:700}
+  main{margin-left:0;padding:14px}
+}
+body:not(.menu-open) .scrim{display:none}
+@media (min-width:900px){.scrim{display:none}}
+
+/* Ünlemli uyarı bandı */
+.alerts{border-radius:12px;overflow:hidden;margin-bottom:16px;border:1px solid #F4C7C3}
+.alerts .head{background:var(--red);color:#fff;font-weight:700;padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:.95rem}
+.alerts .head .bang{font-size:1.2rem;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.alerts .line{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#fff;border-top:1px solid #F8DCD9;cursor:pointer}
+.alerts .line:hover{background:#FFF8F7}
+.alerts .ex{font-weight:900;font-size:1.1rem;color:var(--red);min-width:30px;text-align:center}
+.alerts .line.soon .ex{color:var(--amber)}
+.alerts .txt{flex:1;font-size:.9rem}
+.alerts .txt small{display:block;color:var(--dim);font-size:.78rem}
+.alerts .when{font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:20px;background:var(--redbg);color:var(--red);white-space:nowrap}
+.alerts .line.soon .when{background:var(--amberbg);color:var(--amber)}
+.allclear{background:#ECFDF3;border:1px solid #ABEFC6;color:var(--green);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:.9rem}
+
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
 h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--dim);margin:18px 2px 8px}
+h1.view{font-family:Georgia,serif;color:var(--navy);font-size:1.5rem;margin-bottom:12px}
 label{display:block;font-size:.78rem;color:var(--dim);margin:10px 0 4px}
 input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text)}
 textarea{resize:vertical;min-height:44px}
 .row{display:flex;gap:10px}.row>*{flex:1}
-.check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.88rem;color:var(--text)}
-.check input{width:auto}
-button{font:inherit;font-size:.9rem;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;background:var(--navy);color:#fff}
-button.ghost{background:transparent;color:var(--navy);border:1px solid var(--line)}
-button.small{padding:6px 10px;font-size:.8rem}
+.check{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:.88rem;color:var(--text)}
+.check input{width:auto;margin-top:4px}
+.check small{color:var(--dim)}
 .quick{display:flex;gap:8px}.quick input{flex:1}
+.mic.on{background:var(--red);color:#fff;border-color:var(--red)}
 .preview{margin-top:12px;padding:10px;border-radius:8px;background:#F0EDE5;font-size:.9rem}
 .preview b{color:var(--navy)}
 .preview ul{margin:4px 0 0 18px;font-size:.8rem;color:var(--dim)}
@@ -39,88 +81,153 @@ button.small{padding:6px 10px;font-size:.8rem}
 .chip b{display:block;font-size:1.5rem;line-height:1.1}
 .chip span{font-size:.62rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
 .chip.red b{color:var(--red)}.chip.amber b{color:var(--amber)}
-.item{background:#fff;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+
+.item{background:#fff;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;scroll-margin-top:70px}
 .item.late,.item.today{border-left-color:var(--red)}.item.soon{border-left-color:var(--amber)}.item.later{border-left-color:var(--accent)}.item.done{opacity:.6;border-left-color:var(--green)}
+.item.flash{animation:flash 1.2s}
+@keyframes flash{0%,60%{box-shadow:0 0 0 3px var(--accent)}}
 .item-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .item h3{font-size:1rem}
 .item .meta{font-size:.82rem;color:var(--dim)}
 .badge{white-space:nowrap;font-size:.75rem;font-weight:600;padding:3px 8px;border-radius:20px;background:#F0EDE5}
-.late .badge,.today .badge{background:#FEE4E2;color:var(--red)}.soon .badge{background:#FEF0C7;color:var(--amber)}
+.late .badge,.today .badge{background:var(--redbg);color:var(--red)}.soon .badge{background:var(--amberbg);color:var(--amber)}
 .item .note{font-size:.85rem;margin-top:6px;white-space:pre-wrap}
 .item .why{font-size:.75rem;color:var(--dim);margin-top:4px}
 .item .warn{font-size:.78rem;color:var(--amber);margin-top:4px}
+.item .cl{margin-top:8px}
+.item .cl label{display:flex;gap:8px;align-items:center;margin:3px 0;color:var(--text);font-size:.85rem}
+.item .cl input{width:auto}
+.item .cl .done-t{text-decoration:line-through;color:var(--dim)}
+.item .cl .prog{font-size:.72rem;color:var(--dim)}
 .item .actions{margin-top:10px}
 .empty{color:var(--dim);font-size:.88rem;text-align:center;padding:16px}
 details summary{cursor:pointer;color:var(--dim);font-size:.85rem;margin:8px 2px}
-footer{max-width:720px;margin:0 auto;padding:0 16px;font-size:.75rem;color:var(--dim)}
-.hidden{display:none}
+
+/* Takvim */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-head b{font-size:1.1rem;color:var(--navy)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .dow{font-size:.68rem;text-align:center;color:var(--dim);text-transform:uppercase;padding:4px 0}
+.cal .d{background:#fff;border:1px solid var(--line);border-radius:8px;min-height:58px;padding:4px;font-size:.8rem;cursor:pointer;position:relative}
+.cal .d.out{opacity:.35}
+.cal .d.hol{background:#ECE7DC}
+.cal .d.adli{background-image:repeating-linear-gradient(45deg,transparent,transparent 6px,rgba(156,122,60,.14) 6px,rgba(156,122,60,.14) 12px)}
+.cal .d.today{border:2px solid var(--navy)}
+.cal .d.sel{outline:2px solid var(--accent)}
+.cal .d .n{font-weight:600}
+.cal .d .dots{display:flex;flex-wrap:wrap;gap:2px;margin-top:3px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.dot.r{background:var(--red)}.dot.g{background:var(--green)}
+.cal .d .ex{position:absolute;top:2px;right:5px;color:var(--red);font-weight:900}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.75rem;color:var(--dim);margin-top:8px}
+.fab{position:fixed;right:18px;bottom:max(18px,env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;font-size:1.8rem;line-height:1;padding:0;box-shadow:0 6px 18px rgba(11,31,58,.35);z-index:20}
+footer{font-size:.75rem;color:var(--dim);margin:24px 2px 80px}
 </style>
 </head>
 <body>
-<header>
-  <h1>Süre Bekçisi</h1>
-  <p>Kayıtlar yalnızca bu cihazda saklanır. Hiçbir yere gönderilmez.</p>
-</header>
+<div class="topbar"><button id="menuBtn" aria-label="Menü">☰</button><b>Süre Bekçisi</b><span id="topCount"></span></div>
+<div class="scrim" id="scrim"></div>
+
+<aside id="side">
+  <div class="brand">Süre Bekçisi<small>Kayıtlar yalnızca bu cihazda saklanır</small></div>
+  <h4>Görünüm</h4>
+  <button class="nav" data-view="ajanda">📋 Ajanda <span class="count hidden" id="navCount"></span></button>
+  <button class="nav" data-view="takvim">📅 Takvim</button>
+  <button class="nav" data-view="yeni">➕ Yeni kayıt</button>
+  <h4>Paylaş ve takvim</h4>
+  <button class="nav" id="shareToday">📤 Haftanın özetini paylaş</button>
+  <button class="nav" id="icsAll">🗓️ Tümünü telefon takvimine aktar</button>
+  <h4>Yedek</h4>
+  <button class="nav" id="exportBtn">⬇️ Yedeği indir</button>
+  <button class="nav" id="importBtn">⬆️ Yedeği yükle</button>
+  <input type="file" id="importFile" accept="application/json" class="hidden">
+  <div class="tatil" id="tatilInfo"></div>
+</aside>
+
 <main>
-  <div class="summary" id="summary"></div>
+  <div id="alerts"></div>
 
-  <h2 id="formTitle">Yeni kayıt</h2>
-  <div class="card">
-    <label for="quick">Hızlı yaz (ör. "Ahmet Yılmaz boşanma, tebliğ 3 Aralık, istinaf")</label>
-    <div class="quick">
-      <input id="quick" placeholder="Dosya, tarih, süre türü…" autocomplete="off">
-      <button class="ghost" id="parseBtn" type="button">Doldur</button>
+  <!-- AJANDA -->
+  <section id="v-ajanda">
+    <div class="summary" id="summary"></div>
+    <div id="lists"></div>
+  </section>
+
+  <!-- TAKVİM -->
+  <section id="v-takvim" class="hidden">
+    <div class="card">
+      <div class="cal-head">
+        <button class="ghost small" id="calPrev">‹ Önceki</button>
+        <b id="calTitle"></b>
+        <button class="ghost small" id="calNext">Sonraki ›</button>
+      </div>
+      <div class="cal" id="cal"></div>
+      <div class="legend">
+        <span><span class="dot r"></span> ≤3 gün / gecikmiş</span>
+        <span><span class="dot"></span> Süre / duruşma</span>
+        <span><span class="dot g"></span> Tamamlandı</span>
+        <span>Gri gün: tatil · Taralı: adli tatil</span>
+      </div>
     </div>
+    <h2 id="dayTitle"></h2>
+    <div id="dayList"></div>
+  </section>
 
-    <label for="title">Dosya / müvekkil</label>
-    <input id="title" placeholder="ör. Yılmaz – Boşanma, 2026/123 Esas">
+  <!-- YENİ KAYIT -->
+  <section id="v-yeni" class="hidden">
+    <h1 class="view" id="formTitle">Yeni kayıt</h1>
+    <div class="card">
+      <label for="quick">Hızlı yaz ya da 🎤 ile söyle (ör. "Ahmet Yılmaz boşanma, tebliğ 3 Aralık, istinaf")</label>
+      <div class="quick">
+        <input id="quick" placeholder="Dosya, tarih, süre türü…" autocomplete="off">
+        <button class="ghost mic hidden" id="micBtn" type="button" aria-label="Sesle yaz">🎤</button>
+        <button class="ghost" id="parseBtn" type="button">Doldur</button>
+      </div>
 
-    <label for="preset">Tür</label>
-    <select id="preset"></select>
+      <label for="title">Dosya / müvekkil</label>
+      <input id="title" placeholder="ör. Yılmaz – Boşanma, 2026/123 Esas">
 
-    <div id="sureFields">
-      <div class="row">
-        <div><label for="start">Tebliğ / başlangıç tarihi</label><input type="date" id="start"></div>
-        <div><label for="amount">Süre</label>
-          <div class="row"><input type="number" id="amount" min="1" value="2"><select id="unit"><option value="gun">gün</option><option value="hafta">hafta</option></select></div>
+      <label for="preset">Tür</label>
+      <select id="preset"></select>
+
+      <div id="sureFields">
+        <div class="row">
+          <div><label for="start" id="startLabel">Tebliğ tarihi</label><input type="date" id="start"></div>
+          <div><label for="amount">Süre</label>
+            <div class="row"><input type="number" id="amount" min="1" value="2"><select id="unit"><option value="gun">gün</option><option value="hafta">hafta</option></select></div>
+          </div>
         </div>
+        <label class="check"><input type="checkbox" id="etebligat"><span>e-Tebligat (UETS) <small>— ulaştığı günü izleyen 5. günün sonunda tebliğ sayılır (Tebligat K. m.7/a)</small></span></label>
+        <label class="check"><input type="checkbox" id="adli"><span>Adli tatile tabi <small>(HMK m.104)</small></span></label>
       </div>
-      <label class="check"><input type="checkbox" id="adli"> Adli tatile tabi (HMK m.104)</label>
-    </div>
 
-    <div id="durusmaFields" class="hidden">
-      <div class="row">
-        <div><label for="dDate">Tarih</label><input type="date" id="dDate"></div>
-        <div><label for="dTime">Saat</label><input type="time" id="dTime"></div>
+      <div id="durusmaFields" class="hidden">
+        <div class="row">
+          <div><label for="dDate">Tarih</label><input type="date" id="dDate"></div>
+          <div><label for="dTime">Saat</label><input type="time" id="dTime"></div>
+        </div>
+        <label for="court">Mahkeme / yer</label>
+        <input id="court" placeholder="ör. İzmir 3. Aile Mahkemesi">
+      </div>
+
+      <label for="phone">Müvekkil telefonu (isteğe bağlı)</label>
+      <input id="phone" type="tel" placeholder="05xx xxx xx xx">
+      <label for="checklist">Kontrol listesi (her satır bir madde)</label>
+      <textarea id="checklist" rows="3" placeholder="Vekaletname&#10;Tanık listesi&#10;Harç makbuzu"></textarea>
+      <label for="note">Not</label>
+      <textarea id="note" placeholder="Yapılacak iş, ayrıntılar…"></textarea>
+
+      <div class="preview" id="preview"></div>
+      <div class="actions">
+        <button id="saveBtn" type="button">Kaydet</button>
+        <button class="ghost" id="cancelBtn" type="button">Vazgeç</button>
       </div>
     </div>
+  </section>
 
-    <div class="row">
-      <div><label for="phone">Müvekkil telefonu (isteğe bağlı)</label><input id="phone" type="tel" placeholder="05xx xxx xx xx"></div>
-    </div>
-    <label for="note">Not</label>
-    <textarea id="note" placeholder="Mahkeme, yapılacak iş, belgeler…"></textarea>
-
-    <div class="preview" id="preview"></div>
-    <div class="actions">
-      <button id="saveBtn" type="button">Kaydet</button>
-      <button class="ghost hidden" id="cancelBtn" type="button">Vazgeç</button>
-    </div>
-  </div>
-
-  <div id="lists"></div>
-
-  <h2>Yedek ve takvim</h2>
-  <div class="card actions" style="margin-top:0">
-    <button class="ghost small" id="icsAll" type="button">Açık kayıtları takvime aktar</button>
-    <button class="ghost small" id="exportBtn" type="button">Yedeği indir</button>
-    <button class="ghost small" id="importBtn" type="button">Yedeği yükle</button>
-    <input type="file" id="importFile" accept="application/json" class="hidden">
-  </div>
+  <footer>Hesaplama yardımcı amaçlıdır. Tebliğ tarihini, özel kanun hükümlerini ve adli tatil istisnalarını (HMK m.103) her zaman kendiniz kontrol edin. Hafta sonu ve resmî tatile denk gelen son gün ilk iş gününe uzatılır (HMK m.93). Dini bayram tarihleri 2026–2027 için yüklüdür.</footer>
 </main>
-<footer>
-  <p>Hesaplama yardımcı amaçlıdır. Tebliğ tarihini, özel kanun hükümlerini ve adli tatil istisnalarını (HMK m.103) her zaman kendiniz kontrol edin. Hafta sonu ve resmî tatile denk gelen son gün, ilk iş gününe uzatılır (HMK m.93). Dini bayram tarihleri 2026–2027 için yüklüdür.</p>
-</footer>
+<button class="fab" id="fab" aria-label="Yeni kayıt">+</button>
 
 <script>
 'use strict';
@@ -136,7 +243,6 @@ const PRESETS = {
   ozel:    {label:'Özel süre', amount:10, unit:'gun', adli:true},
   durusma: {label:'Duruşma / randevu', durusma:true},
 };
-// Resmî tatiller (tam gün) ve arifeler (yarım gün)
 const FIXED = ['01-01','04-23','05-01','05-19','07-15','08-30','10-29'];
 const RELIGIOUS = [
   '2026-03-20','2026-03-21','2026-03-22','2026-05-27','2026-05-28','2026-05-29','2026-05-30',
@@ -147,6 +253,7 @@ const LAST_HOLIDAY_YEAR = 2027;
 const MONTHS = ['ocak','şubat','mart','nisan','mayıs','haziran','temmuz','ağustos','eylül','ekim','kasım','aralık'];
 const DAYS = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 const KEY = 'sure-bekcisi-v1';
+const ALERT_DAYS = 3; // bu kadar gün ve daha yakın olanlar üstte ünlemle
 
 // ---- Tarih yardımcıları (yerel saatle, öğlen 12'de sabit) ----
 const toD = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d, 12); };
@@ -154,24 +261,31 @@ const toS = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-$
 const addDays = (s, n) => { const d = toD(s); d.setDate(d.getDate()+n); return toS(d); };
 const todayS = () => toS(new Date());
 const diffDays = (a, b) => Math.round((toD(b) - toD(a)) / 86400000);
-const fmt = s => { const d = toD(s); return `${d.getDate()} ${MONTHS[d.getMonth()].replace(/^./, c => c.toLocaleUpperCase('tr'))} ${d.getFullYear()} ${DAYS[d.getDay()]}`; };
+const cap = s => s.replace(/^./, c => c.toLocaleUpperCase('tr'));
+const fmt = s => { const d = toD(s); return `${d.getDate()} ${cap(MONTHS[d.getMonth()])} ${d.getFullYear()} ${DAYS[d.getDay()]}`; };
+const fmtShort = s => { const d = toD(s); return `${d.getDate()} ${cap(MONTHS[d.getMonth()])} ${DAYS[d.getDay()]}`; };
+const isOfficialHoliday = s => FIXED.includes(s.slice(5)) || RELIGIOUS.includes(s);
+const isAdliTatil = s => s.slice(5) >= '07-20' && s.slice(5) <= '08-31';
 const holidayName = s => {
   const d = toD(s);
-  if (d.getDay() === 6) return 'Cumartesi';
-  if (d.getDay() === 0) return 'Pazar';
-  if (FIXED.includes(s.slice(5)) || RELIGIOUS.includes(s)) return 'resmî tatil';
+  if (d.getDay() === 6 || d.getDay() === 0) return 'hafta sonu';
+  if (isOfficialHoliday(s)) return 'resmî tatil';
   return null;
 };
 
 // Son günü hesapla; gerekçeleri de döndür
-function computeDue(start, amount, unit, adli) {
+function computeDue(start, amount, unit, adli, etebligat) {
   const why = [];
-  let due = addDays(start, unit === 'hafta' ? amount*7 : amount);
-  why.push(`${fmt(start)} + ${amount} ${unit === 'hafta' ? 'hafta' : 'gün'} = ${fmt(due)}`);
-  for (let guard = 0; guard < 60; guard++) {
-    const y = due.slice(0,4);
-    if (adli && due >= `${y}-07-20` && due <= `${y}-08-31`) {
-      due = `${y}-09-07`;
+  let teblig = start;
+  if (etebligat) {
+    teblig = addDays(start, 5);
+    why.push(`e-Tebligat ${fmtShort(start)} ulaştı → ${fmtShort(teblig)} tebliğ sayılır`);
+  }
+  let due = addDays(teblig, unit === 'hafta' ? amount*7 : amount);
+  why.push(`${fmt(teblig)} + ${amount} ${unit === 'hafta' ? 'hafta' : 'gün'} = ${fmt(due)}`);
+  for (let guard = 0; guard < 10; guard++) {
+    if (adli && isAdliTatil(due)) {
+      due = `${due.slice(0,4)}-09-07`;
       why.push(`Adli tatile denk geliyor → tatil bitiminden 1 hafta sonrasına (${fmt(due)}) uzadı`);
       continue;
     }
@@ -179,12 +293,12 @@ function computeDue(start, amount, unit, adli) {
     if (!h) break;
     const from = due;
     while (holidayName(due)) due = addDays(due, 1);
-    why.push(`${fmt(from)} ${h === 'resmî tatil' ? 'resmî tatil' : 'hafta sonu'} → ilk iş günü ${fmt(due)}`);
+    why.push(`${fmt(from)} ${h} → ilk iş günü ${fmt(due)}`);
   }
   const warn = [];
   if (ARIFE.includes(due)) warn.push('Son gün arife: mesai yarım gün, işlemi öğleden önce yapın.');
   if (Number(due.slice(0,4)) > LAST_HOLIDAY_YEAR) warn.push(`${LAST_HOLIDAY_YEAR} sonrasının dini bayramları yüklü değil, son günü kontrol edin.`);
-  return {due, why, warn};
+  return {due, teblig, why, warn};
 }
 
 // ---- Depolama ----
@@ -192,8 +306,24 @@ let items = [];
 try { items = JSON.parse(localStorage.getItem(KEY)) || []; } catch { items = []; }
 const save = () => localStorage.setItem(KEY, JSON.stringify(items));
 
-// ---- Form ----
+// ---- Görünümler ve menü ----
 const $ = id => document.getElementById(id);
+let view = 'ajanda';
+function show(v) {
+  view = v;
+  ['ajanda','takvim','yeni'].forEach(x => $('v-' + x).classList.toggle('hidden', x !== v));
+  document.querySelectorAll('aside button.nav[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  $('fab').classList.toggle('hidden', v === 'yeni');
+  document.body.classList.remove('menu-open');
+  if (v === 'takvim') renderCal();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('aside button.nav[data-view]').forEach(b => b.onclick = () => { if (b.dataset.view === 'yeni') resetForm(); show(b.dataset.view); });
+$('menuBtn').onclick = () => document.body.classList.add('menu-open');
+$('scrim').onclick = () => document.body.classList.remove('menu-open');
+$('fab').onclick = () => { resetForm(); show('yeni'); };
+
+// ---- Form ----
 let editingId = null;
 $('preset').innerHTML = Object.entries(PRESETS).map(([k,p]) => `<option value="${k}">${p.label}</option>`).join('');
 
@@ -207,44 +337,52 @@ function applyPreset() {
 
 function readForm() {
   const preset = $('preset').value, p = PRESETS[preset];
-  const base = {title: $('title').value.trim(), preset, phone: $('phone').value.trim(), note: $('note').value.trim()};
-  if (p.durusma) return {...base, type:'durusma', due: $('dDate').value, time: $('dTime').value, why: [], warn: []};
-  const start = $('start').value, amount = Number($('amount').value), unit = $('unit').value, adli = $('adli').checked;
+  const old = editingId ? (items.find(x => x.id === editingId).checklist || []) : [];
+  const checklist = $('checklist').value.split('\n').map(s => s.trim()).filter(Boolean)
+    .map(t => ({t, done: !!(old.find(o => o.t === t) || {}).done}));
+  const base = {title: $('title').value.trim(), preset, phone: $('phone').value.trim(), note: $('note').value.trim(), checklist};
+  if (p.durusma) return {...base, type:'durusma', due: $('dDate').value, time: $('dTime').value, court: $('court').value.trim(), why: [], warn: []};
+  const start = $('start').value, amount = Number($('amount').value), unit = $('unit').value, adli = $('adli').checked, etebligat = $('etebligat').checked;
   if (!start || !(amount > 0)) return {...base, type:'sure', due:''};
-  return {...base, type:'sure', start, amount, unit, adli, ...computeDue(start, amount, unit, adli)};
+  return {...base, type:'sure', start, amount, unit, adli, etebligat, ...computeDue(start, amount, unit, adli, etebligat)};
 }
 
 function updatePreview() {
+  $('startLabel').textContent = $('etebligat').checked ? 'e-Tebligatın ulaştığı tarih' : 'Tebliğ tarihi';
   const f = readForm();
   if (!f.due) { $('preview').innerHTML = f.type === 'durusma' ? 'Duruşma tarihini girin.' : 'Tebliğ tarihini girin, son gün burada hesaplanır.'; return; }
   const label = f.type === 'durusma' ? 'Duruşma' : 'Son gün';
+  const clash = clashes({...f, id: editingId});
   $('preview').innerHTML = `${label}: <b>${fmt(f.due)}${f.time ? ' ' + f.time : ''}</b> (${countdown(f.due)})`
     + (f.why.length > 1 ? `<ul>${f.why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : '')
-    + f.warn.map(w => `<div style="color:var(--amber);font-size:.8rem;margin-top:4px">⚠ ${esc(w)}</div>`).join('');
+    + [...f.warn, ...clash].map(w => `<div style="color:var(--amber);font-size:.8rem;margin-top:4px">⚠ ${esc(w)}</div>`).join('');
 }
 
 function resetForm() {
   editingId = null;
-  ['quick','title','phone','note','start','dDate','dTime'].forEach(id => $(id).value = '');
+  ['quick','title','phone','note','checklist','start','dDate','dTime','court'].forEach(id => $(id).value = '');
+  $('etebligat').checked = false;
   $('preset').value = 'istinaf'; applyPreset();
-  $('formTitle').textContent = 'Yeni kayıt'; $('saveBtn').textContent = 'Kaydet'; $('cancelBtn').classList.add('hidden');
+  $('formTitle').textContent = 'Yeni kayıt'; $('saveBtn').textContent = 'Kaydet';
 }
 
 $('saveBtn').onclick = () => {
   const f = readForm();
   if (!f.title) { alert('Dosya / müvekkil adını girin.'); $('title').focus(); return; }
   if (!f.due) { alert(f.type === 'durusma' ? 'Duruşma tarihini girin.' : 'Tebliğ tarihini ve süreyi girin.'); return; }
+  let id = editingId;
   if (editingId) {
     const i = items.findIndex(x => x.id === editingId);
     items[i] = {...items[i], ...f};
   } else {
-    items.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), done:false, ...f});
+    id = Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+    items.push({id, done:false, ...f});
   }
-  save(); resetForm(); render();
+  save(); resetForm(); render(); show('ajanda'); focusItem(id);
 };
-$('cancelBtn').onclick = resetForm;
+$('cancelBtn').onclick = () => { resetForm(); show('ajanda'); };
 $('preset').onchange = applyPreset;
-['title','start','amount','unit','adli','dDate','dTime'].forEach(id => $(id).addEventListener('input', updatePreview));
+['title','start','amount','unit','adli','etebligat','dDate','dTime'].forEach(id => $(id).addEventListener('input', updatePreview));
 
 // ---- Hızlı yazma ayrıştırıcısı ----
 function parseQuick(text) {
@@ -253,19 +391,21 @@ function parseQuick(text) {
   const kw = [['istinaf','istinaf'],['temyiz','temyiz'],['ikinci cevap','cevaba'],['cevaba cevap','cevaba'],['cevap','cevap'],
               ['ödeme emri','odeme'],['icra','odeme'],['vergi','vergi'],['idari','idari'],['iptal davası','idari'],['duruşma','durusma'],['randevu','durusma']];
   for (const [w,k] of kw) if (t.includes(w)) { out.preset = k; break; }
+  if (/e-?tebligat|uets/.test(t)) out.etebligat = true;
   let m, date = null, rest = t;
   if ((m = t.match(/(\d{1,2})[.\/](\d{1,2})[.\/](\d{2,4})/))) {
     const y = m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3]);
     date = toS(new Date(y, m[2]-1, Number(m[1]), 12)); rest = t.replace(m[0], '');
   } else if ((m = t.match(new RegExp(`(\\d{1,2})\\s+(${MONTHS.join('|')})(?:\\s+(\\d{4}))?`)))) {
-    const now = new Date(); let y = m[3] ? Number(m[3]) : now.getFullYear();
-    date = toS(new Date(y, MONTHS.indexOf(m[2]), Number(m[1]), 12));
+    const y = m[3] ? Number(m[3]) : new Date().getFullYear(), mi = MONTHS.indexOf(m[2]), dd = Number(m[1]);
+    date = toS(new Date(y, mi, dd, 12));
     if (!m[3]) { // yıl yazılmadıysa: tebliğ geçmişte, duruşma gelecekte olur
-      if (out.preset === 'durusma' && date < todayS()) date = toS(new Date(y+1, MONTHS.indexOf(m[2]), Number(m[1]), 12));
-      if (out.preset !== 'durusma' && diffDays(todayS(), date) > 30) date = toS(new Date(y-1, MONTHS.indexOf(m[2]), Number(m[1]), 12));
+      if (out.preset === 'durusma' && date < todayS()) date = toS(new Date(y+1, mi, dd, 12));
+      if (out.preset !== 'durusma' && diffDays(todayS(), date) > 30) date = toS(new Date(y-1, mi, dd, 12));
     }
     rest = t.replace(m[0], '');
   } else if (/bugün/.test(t)) date = todayS();
+  else if (/yarın/.test(t)) date = addDays(todayS(), 1);
   else if (/dün/.test(t)) date = addDays(todayS(), -1);
   out.date = date;
   if ((m = rest.match(/\b(\d{1,2})[:.](\d{2})\b/))) out.time = `${m[1].padStart(2,'0')}:${m[2]}`;
@@ -280,6 +420,7 @@ $('parseBtn').onclick = () => {
   if (r.preset) { $('preset').value = r.preset; applyPreset(); }
   else if (r.amount) { $('preset').value = 'ozel'; applyPreset(); }
   if (r.amount) { $('amount').value = r.amount; $('unit').value = r.unit; }
+  if (r.etebligat) $('etebligat').checked = true;
   if (r.title) $('title').value = r.title;
   if (r.phone) $('phone').value = r.phone;
   if (r.date) { if (PRESETS[$('preset').value].durusma) $('dDate').value = r.date; else $('start').value = r.date; }
@@ -288,13 +429,26 @@ $('parseBtn').onclick = () => {
 };
 $('quick').addEventListener('keydown', e => { if (e.key === 'Enter') $('parseBtn').click(); });
 
-// ---- Listeleme ----
+// Sesle yazma (tarayıcı destekliyorsa)
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR) {
+  $('micBtn').classList.remove('hidden');
+  $('micBtn').onclick = () => {
+    const rec = new SR(); rec.lang = 'tr-TR'; rec.interimResults = false;
+    $('micBtn').classList.add('on');
+    rec.onresult = e => { $('quick').value = e.results[0][0].transcript; $('parseBtn').click(); };
+    rec.onend = () => $('micBtn').classList.remove('on');
+    rec.start();
+  };
+}
+
+// ---- Yardımcılar ----
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function countdown(due) {
   const n = diffDays(todayS(), due);
   if (n < 0) return `${-n} gün geçti`;
   if (n === 0) return 'BUGÜN';
-  if (n === 1) return 'yarın';
+  if (n === 1) return 'YARIN';
   return `${n} gün kaldı`;
 }
 function bucket(it) {
@@ -302,10 +456,48 @@ function bucket(it) {
   const n = diffDays(todayS(), it.due);
   return n < 0 ? 'late' : n === 0 ? 'today' : n <= 7 ? 'soon' : 'later';
 }
+// Aynı gün başka duruşma var mı?
+function clashes(it) {
+  if (it.type !== 'durusma' || !it.due) return [];
+  const others = items.filter(x => x.id !== it.id && !x.done && x.type === 'durusma' && x.due === it.due);
+  if (!others.length) return [];
+  return [`Aynı gün ${others.length} duruşma daha var: ${others.map(o => o.title + (o.time ? ' (' + o.time + ')' : '')).join(', ')}`];
+}
+const sorted = list => list.slice().sort((a,b) => (a.due + (a.time||'')).localeCompare(b.due + (b.time||'')));
 
+// ---- Ünlemli uyarı bandı ----
+function renderAlerts() {
+  const urgent = sorted(items.filter(it => !it.done && diffDays(todayS(), it.due) <= ALERT_DAYS));
+  $('navCount').textContent = urgent.length; $('navCount').classList.toggle('hidden', !urgent.length);
+  $('topCount').textContent = urgent.length ? `❗${urgent.length}` : '';
+  if (!urgent.length) {
+    $('alerts').innerHTML = items.some(it => !it.done) ? `<div class="allclear">✓ Önümüzdeki ${ALERT_DAYS} günde dolan süre ya da duruşma yok.</div>` : '';
+    return;
+  }
+  $('alerts').innerHTML = `<div class="alerts">
+    <div class="head"><span class="bang">❗</span> Yaklaşan ${urgent.length} iş, dikkat!</div>
+    ${urgent.map(it => {
+      const n = diffDays(todayS(), it.due);
+      const bang = n <= 0 ? '!!!' : n === 1 ? '!!' : '!';
+      const what = it.type === 'durusma' ? `Duruşma${it.time ? ' ' + it.time : ''}${it.court ? ' · ' + it.court : ''}` : `${(PRESETS[it.preset]||{}).label || ''} son günü`;
+      return `<div class="line ${n <= 1 ? '' : 'soon'}" data-goto="${it.id}">
+        <span class="ex">${bang}</span>
+        <span class="txt"><b>${esc(it.title)}</b><small>${esc(what)} · ${fmtShort(it.due)}</small></span>
+        <span class="when">${countdown(it.due)}</span></div>`;
+    }).join('')}</div>`;
+}
+$('alerts').addEventListener('click', e => { const l = e.target.closest('[data-goto]'); if (l) { show('ajanda'); focusItem(l.dataset.goto); } });
+function focusItem(id) {
+  const el = document.getElementById('it-' + id); if (!el) return;
+  el.scrollIntoView({behavior:'smooth', block:'center'});
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+// ---- Ajanda ----
 function render() {
+  renderAlerts();
   const groups = {late:[], today:[], soon:[], later:[], done:[]};
-  items.slice().sort((a,b) => (a.due + (a.time||'')).localeCompare(b.due + (b.time||''))).forEach(it => groups[bucket(it)].push(it));
+  sorted(items).forEach(it => groups[bucket(it)].push(it));
   groups.done.reverse();
   $('summary').innerHTML = [
     ['red','Gecikmiş',groups.late.length], ['red','Bugün',groups.today.length],
@@ -314,31 +506,40 @@ function render() {
 
   const section = (title, list, emptyText) => `<h2>${title}</h2>` + (list.length ? list.map(card).join('') : `<div class="empty">${emptyText}</div>`);
   let html = '';
-  if (groups.late.length) html += section('Gecikmiş', groups.late);
-  html += section('Bugün', groups.today, 'Bugün dolan süre veya duruşma yok.');
-  html += section('Önümüzdeki 7 gün', groups.soon, 'Önümüzdeki 7 günde kayıt yok.');
-  if (groups.later.length) html += section('Daha sonra', groups.later);
-  if (groups.done.length) html += `<details><summary>Tamamlananlar (${groups.done.length})</summary>${groups.done.map(card).join('')}</details>`;
+  if (!items.length) html = `<div class="empty" style="padding:40px 16px">Henüz kayıt yok. Sağ alttaki <b>+</b> ile ilk sürenizi ekleyin.</div>`;
+  else {
+    if (groups.late.length) html += section('Gecikmiş', groups.late);
+    html += section('Bugün', groups.today, 'Bugün dolan süre veya duruşma yok.');
+    html += section('Önümüzdeki 7 gün', groups.soon, 'Önümüzdeki 7 günde kayıt yok.');
+    if (groups.later.length) html += section('Daha sonra', groups.later);
+    if (groups.done.length) html += `<details><summary>Tamamlananlar (${groups.done.length})</summary>${groups.done.map(card).join('')}</details>`;
+  }
   $('lists').innerHTML = html;
+  if (view === 'takvim') renderCal();
 }
 
 function card(it) {
   const p = PRESETS[it.preset] || {label: it.preset};
   const kind = it.type === 'durusma' ? 'Duruşma' : 'Son gün';
   const meta = it.type === 'durusma'
-    ? `${p.label}`
-    : `${p.label} · Tebliğ: ${fmt(it.start)} · ${it.amount} ${it.unit === 'hafta' ? 'hafta' : 'gün'}${it.adli ? '' : ' · adli tatil yok'}`;
-  return `<div class="item ${bucket(it)}">
+    ? [p.label, it.court].filter(Boolean).join(' · ')
+    : `${p.label} · ${it.etebligat ? 'e-Tebligat' : 'Tebliğ'}: ${fmtShort(it.start)} · ${it.amount} ${it.unit === 'hafta' ? 'hafta' : 'gün'}${it.adli ? '' : ' · adli tatil yok'}`;
+  const cl = it.checklist || [];
+  const warns = it.done ? [] : [...(it.warn || []), ...clashes(it)];
+  return `<div class="item ${bucket(it)}" id="it-${it.id}">
     <div class="item-top">
       <div><h3>${esc(it.title)}</h3><div class="meta">${kind}: <b>${fmt(it.due)}${it.time ? ' ' + esc(it.time) : ''}</b></div><div class="meta">${esc(meta)}</div></div>
       <span class="badge">${it.done ? 'Tamamlandı' : countdown(it.due)}</span>
     </div>
-    ${it.why && it.why.length > 1 ? `<div class="why">${it.why.slice(1).map(esc).join(' · ')}</div>` : ''}
-    ${!it.done && it.warn ? it.warn.map(w => `<div class="warn">⚠ ${esc(w)}</div>`).join('') : ''}
+    ${it.why && it.why.length > 1 ? `<div class="why">${it.why.filter(w => !w.includes(' = ')).map(esc).join(' · ')}</div>` : ''}
+    ${warns.map(w => `<div class="warn">⚠ ${esc(w)}</div>`).join('')}
+    ${cl.length ? `<div class="cl"><span class="prog">Kontrol listesi ${cl.filter(c => c.done).length}/${cl.length}</span>${cl.map((c,i) =>
+      `<label><input type="checkbox" data-cl="${i}" data-id="${it.id}" ${c.done ? 'checked' : ''}><span class="${c.done ? 'done-t' : ''}">${esc(c.t)}</span></label>`).join('')}</div>` : ''}
     ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
     <div class="actions">
-      <button class="small" data-act="done" data-id="${it.id}">${it.done ? 'Geri al' : 'Tamamlandı'}</button>
-      ${it.done ? '' : `<button class="ghost small" data-act="ics" data-id="${it.id}">Takvime ekle</button>`}
+      <button class="small" data-act="done" data-id="${it.id}">${it.done ? 'Geri al' : '✓ Tamamlandı'}</button>
+      ${it.done ? '' : `<a class="small" href="${esc(gcalLink(it))}" target="_blank" rel="noopener">Google Takvim</a>
+      <button class="ghost small" data-act="ics" data-id="${it.id}">Telefon takvimi</button>`}
       ${it.phone && !it.done ? `<button class="ghost small" data-act="wa" data-id="${it.id}">WhatsApp</button>` : ''}
       <button class="ghost small" data-act="edit" data-id="${it.id}">Düzenle</button>
       <button class="ghost small" data-act="del" data-id="${it.id}">Sil</button>
@@ -346,7 +547,9 @@ function card(it) {
   </div>`;
 }
 
-$('lists').addEventListener('click', e => {
+function onCardClick(e) {
+  const c = e.target.closest('input[data-cl]');
+  if (c) { const it = items.find(x => x.id === c.dataset.id); it.checklist[c.dataset.cl].done = c.checked; save(); render(); return; }
   const b = e.target.closest('button[data-act]'); if (!b) return;
   const it = items.find(x => x.id === b.dataset.id); if (!it) return;
   switch (b.dataset.act) {
@@ -356,18 +559,68 @@ $('lists').addEventListener('click', e => {
     case 'wa': window.open(waLink(it), '_blank'); break;
     case 'edit': editItem(it); break;
   }
-});
+}
+$('lists').addEventListener('click', onCardClick);
+$('dayList').addEventListener('click', onCardClick);
 
 function editItem(it) {
   editingId = it.id;
   $('preset').value = it.preset; applyPreset();
   $('title').value = it.title; $('phone').value = it.phone || ''; $('note').value = it.note || '';
-  if (it.type === 'durusma') { $('dDate').value = it.due; $('dTime').value = it.time || ''; }
-  else { $('start').value = it.start; $('amount').value = it.amount; $('unit').value = it.unit; $('adli').checked = it.adli; }
+  $('checklist').value = (it.checklist || []).map(c => c.t).join('\n');
+  if (it.type === 'durusma') { $('dDate').value = it.due; $('dTime').value = it.time || ''; $('court').value = it.court || ''; }
+  else { $('start').value = it.start; $('amount').value = it.amount; $('unit').value = it.unit; $('adli').checked = it.adli; $('etebligat').checked = !!it.etebligat; }
   updatePreview();
-  $('formTitle').textContent = 'Kaydı düzenle'; $('saveBtn').textContent = 'Güncelle'; $('cancelBtn').classList.remove('hidden');
-  $('formTitle').scrollIntoView({behavior:'smooth'});
+  $('formTitle').textContent = 'Kaydı düzenle'; $('saveBtn').textContent = 'Güncelle';
+  show('yeni');
 }
+
+// ---- Takvim görünümü ----
+let calMonth = todayS().slice(0,7) + '-01', calSel = todayS();
+function renderCal() {
+  const first = toD(calMonth), m = first.getMonth();
+  $('calTitle').textContent = `${cap(MONTHS[m])} ${first.getFullYear()}`;
+  const start = addDays(calMonth, -((first.getDay() + 6) % 7)); // Pazartesi başlangıç
+  const byDay = {};
+  items.forEach(it => (byDay[it.due] = byDay[it.due] || []).push(it));
+  let html = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map(d => `<div class="dow">${d}</div>`).join('');
+  for (let i = 0; i < 42; i++) {
+    const s = addDays(start, i), d = toD(s), list = byDay[s] || [];
+    const cls = ['d', d.getMonth() !== m && 'out', holidayName(s) && 'hol', isAdliTatil(s) && 'adli', s === todayS() && 'today', s === calSel && 'sel'].filter(Boolean).join(' ');
+    const urgent = list.some(it => !it.done && diffDays(todayS(), it.due) <= ALERT_DAYS);
+    html += `<div class="${cls}" data-day="${s}"><span class="n">${d.getDate()}</span>${urgent ? '<span class="ex">!</span>' : ''}
+      <div class="dots">${list.map(it => `<span class="dot ${it.done ? 'g' : diffDays(todayS(), it.due) <= ALERT_DAYS ? 'r' : ''}"></span>`).join('')}</div></div>`;
+  }
+  $('cal').innerHTML = html;
+  const sel = sorted(byDay[calSel] || []);
+  const tag = isOfficialHoliday(calSel) ? ' · resmî tatil' : ARIFE.includes(calSel) ? ' · arife (yarım gün)' : isAdliTatil(calSel) ? ' · adli tatil' : '';
+  $('dayTitle').textContent = fmt(calSel) + tag;
+  $('dayList').innerHTML = sel.length ? sel.map(card).join('') : '<div class="empty">Bu gün için kayıt yok.</div>';
+}
+$('cal').addEventListener('click', e => { const d = e.target.closest('[data-day]'); if (d) { calSel = d.dataset.day; calMonth = calSel.slice(0,7) + '-01'; renderCal(); } });
+$('calPrev').onclick = () => { const d = toD(calMonth); d.setMonth(d.getMonth()-1); calMonth = toS(d); renderCal(); };
+$('calNext').onclick = () => { const d = toD(calMonth); d.setMonth(d.getMonth()+1); calMonth = toS(d); renderCal(); };
+
+// Kenar menüsünde adli tatil bilgisi
+function renderTatil() {
+  const t = todayS(), y = Number(t.slice(0,4));
+  let s = `${y}-07-20`, e = `${y}-08-31`;
+  if (t > e) { s = `${y+1}-07-20`; e = `${y+1}-08-31`; }
+  $('tatilInfo').textContent = t >= s ? `⚖️ Adli tatildeyiz · bitişe ${diffDays(t, e)} gün` : `⚖️ Adli tatile ${diffDays(t, s)} gün var`;
+}
+
+// ---- Paylaşım: haftanın özeti (sekreter / meslektaş için) ----
+$('shareToday').onclick = async () => {
+  const list = sorted(items.filter(it => !it.done && diffDays(todayS(), it.due) <= 7));
+  const lines = list.map(it => {
+    const n = diffDays(todayS(), it.due);
+    return `${n <= 1 ? '❗' : '•'} ${fmtShort(it.due)}${it.time ? ' ' + it.time : ''} – ${it.title} (${it.type === 'durusma' ? 'duruşma' : (PRESETS[it.preset]||{}).label + ' son gün'}) [${countdown(it.due)}]`;
+  });
+  const text = `Süre Bekçisi – ${fmt(todayS())}\n` + (lines.length ? lines.join('\n') : 'Önümüzdeki 7 günde kayıt yok.');
+  document.body.classList.remove('menu-open');
+  if (navigator.share) { try { await navigator.share({text}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+};
 
 // ---- WhatsApp ----
 function waLink(it) {
@@ -375,35 +628,50 @@ function waLink(it) {
   if (d.startsWith('0')) d = '9' + d;
   else if (d.length === 10 && d.startsWith('5')) d = '90' + d;
   const msg = it.type === 'durusma'
-    ? `Merhaba, ${fmt(it.due)}${it.time ? ' saat ' + it.time : ''} tarihindeki duruşmanızı hatırlatmak isteriz. Lütfen kimlik kartınızı yanınızda getiriniz ve duruşmadan en az 30 dakika önce adliyede olunuz. Sevengül Hukuk`
+    ? `Merhaba, ${fmt(it.due)}${it.time ? ' saat ' + it.time : ''} tarihindeki duruşmanızı${it.court ? ' (' + it.court + ')' : ''} hatırlatmak isteriz. Lütfen kimlik kartınızı yanınızda getiriniz ve duruşmadan en az 30 dakika önce adliyede olunuz. Sevengül Hukuk`
     : `Merhaba, dosyanızla ilgili işlemler için gerekli bilgi ve belgeleri ${fmt(addDays(it.due, -3))} tarihine kadar iletmenizi rica ederiz. Sevengül Hukuk`;
   return `https://wa.me/${d}?text=${encodeURIComponent(msg)}`;
 }
 
-// ---- Takvim (.ics): telefonun kendi takvimi hatırlatır ----
+// ---- Takvim bağlantıları ----
+const evTitle = it => (it.type === 'durusma' ? 'Duruşma: ' : 'SON GÜN: ') + it.title;
+const evDetails = it => [(PRESETS[it.preset]||{}).label, it.court, it.note, ...(it.checklist||[]).map(c => '☐ ' + c.t)].filter(Boolean).join('\n');
+function gcalLink(it) {
+  const day = it.due.replace(/-/g,'');
+  let dates;
+  if (it.type === 'durusma' && it.time) {
+    const [h, mi] = it.time.split(':');
+    dates = `${day}T${h}${mi}00/${day}T${String(Math.min(Number(h)+1, 23)).padStart(2,'0')}${mi}00`;
+  } else dates = `${day}/${addDays(it.due,1).replace(/-/g,'')}`;
+  const p = new URLSearchParams({action:'TEMPLATE', text: evTitle(it), details: evDetails(it), dates, ctz:'Europe/Istanbul'});
+  if (it.court) p.set('location', it.court);
+  return `https://calendar.google.com/calendar/render?${p}`;
+}
+// .ics: telefonun kendi takvimi hatırlatır
 function ics(list) {
   const icsEsc = s => String(s || '').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
   const stamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+  const alarm = (t, d) => ['BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${icsEsc(d)}`,`TRIGGER:${t}`,'END:VALARM'];
   const ev = list.map(it => {
     const day = it.due.replace(/-/g,'');
-    const p = PRESETS[it.preset] || {label:''};
-    const lines = ['BEGIN:VEVENT', `UID:${it.id}@sure-bekcisi`, `DTSTAMP:${stamp}`];
+    const lines = ['BEGIN:VEVENT', `UID:${it.id}@sure-bekcisi`, `DTSTAMP:${stamp}`, `SUMMARY:${icsEsc(evTitle(it))}`];
+    if (it.court) lines.push(`LOCATION:${icsEsc(it.court)}`);
     if (it.type === 'durusma' && it.time) {
-      lines.push(`DTSTART:${day}T${it.time.replace(':','')}00`, `SUMMARY:${icsEsc('Duruşma: ' + it.title)}`);
-      [['-P1D','Yarın duruşma'],['-PT2H','2 saat sonra duruşma']].forEach(([t,d]) => lines.push('BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${icsEsc(d + ': ' + it.title)}`,`TRIGGER:${t}`,'END:VALARM'));
+      lines.push(`DTSTART:${day}T${it.time.replace(':','')}00`);
+      lines.push(...alarm('-P1D', 'Yarın duruşma: ' + it.title), ...alarm('-PT2H', '2 saat sonra duruşma: ' + it.title));
     } else {
-      lines.push(`DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${addDays(it.due,1).replace(/-/g,'')}`,
-        `SUMMARY:${icsEsc((it.type === 'durusma' ? 'Duruşma: ' : 'SON GÜN: ') + it.title)}`);
+      lines.push(`DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${addDays(it.due,1).replace(/-/g,'')}`);
       // Tüm gün etkinlikte tetikleyici gece yarısına göredir; hepsi ilgili günün sabahı 09:00
       [['-P6DT15H','7 gün kaldı'],['-P2DT15H','3 gün kaldı'],['-PT15H','Yarın son gün'],['PT9H','BUGÜN son gün']]
-        .forEach(([t,d]) => lines.push('BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${icsEsc(d + ': ' + it.title)}`,`TRIGGER:${t}`,'END:VALARM'));
+        .forEach(([t,d]) => lines.push(...alarm(t, d + ': ' + it.title)));
     }
-    lines.push(`DESCRIPTION:${icsEsc([p.label, it.note].filter(Boolean).join('\n'))}`, 'END:VEVENT');
+    lines.push(`DESCRIPTION:${icsEsc(evDetails(it))}`, 'END:VEVENT');
     return lines.join('\r\n');
   });
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sure Bekcisi//TR','CALSCALE:GREGORIAN', ...ev, 'END:VCALENDAR'].join('\r\n');
 }
 $('icsAll').onclick = () => {
+  document.body.classList.remove('menu-open');
   const open = items.filter(it => !it.done && diffDays(todayS(), it.due) >= 0);
   if (!open.length) { alert('Aktarılacak açık kayıt yok.'); return; }
   download('sure-bekcisi.ics', ics(open), 'text/calendar');
@@ -431,7 +699,9 @@ $('importFile').onchange = async e => {
 };
 
 resetForm();
+renderTatil();
 render();
+show('ajanda');
 </script>
 </body>
 </html>
