@@ -60,9 +60,9 @@ document.addEventListener('DOMContentLoaded', function () {
       btn.disabled = true;
       label.textContent = 'Gönderiliyor...';
       var payload = {
-        _subject: 'Web Sitesi Hukuki Danışma Talebi - ' + name,
-        _template: 'table',
-        _captcha: 'false',
+        access_key: 'b307d171-ec01-4b02-a161-45edaabf7751',
+        subject: 'Web Sitesi Hukuki Danışma Talebi - ' + name,
+        from_name: 'Sevengül Hukuk Web Sitesi',
         'Ad Soyad': name,
         'Telefon': phone,
         'Hukuki Konu': topic
@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', function () {
       extras.forEach(function (x) { payload[x[0]] = x[1]; });
       payload['Mesaj'] = message;
       payload['KVKK Aydınlatma Metni'] = 'Okundu ve onaylandı';
-      fetch('https://formsubmit.co/ajax/' + MAIL, {
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
